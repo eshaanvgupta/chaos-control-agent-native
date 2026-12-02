@@ -7,7 +7,7 @@ import { objectiveNames, perturbations, settingsSchema, spendLimit, vary, lineRe
 import { optionsSchema, type Options, type Plan } from '../lib/model';
 import { optimize } from '../lib/engine';
 import { seedSnapshot } from '../lib/seed';
-import { infeasible, supplierAllocation, transportation, transshipment, workingCapital } from './fixtures';
+import { build, infeasible, supplierAllocation, transportation, transshipment, workingCapital } from './fixtures';
 
 const request = (snapshot:ReturnType<typeof transportation>, options:Partial<Options>={}, settings:Partial<SolverSettings>={}):SolverRequest => ({
   snapshot,
@@ -166,5 +166,88 @@ describe('mixed-integer recovery solver',()=>{
     expect(()=>settingsSchema.parse({cashCents:-5})).toThrow();
     expect(()=>optionsSchema.parse({horizon:0})).toThrow();
     expect(()=>optionsSchema.parse({horizon:99})).toThrow();
+  });
+});
+
+/** Hypotheses raised by the Kiro verification-review agent, converted into regression coverage.
+ *  Each case states the attack and the mechanism that actually stops it. */
+describe('verification boundary under adversarial input',()=>{
+  it('issues the verified stamp itself and withdraws it when a check fails',async()=>{
+    const snapshot = transportation();
+    const {solver,plan} = await runSolver(request(snapshot,{},{objective:'cost',targetPct:100}));
+    expect(solver.verified).toBe(true);
+    // A caller that forges the flag cannot keep it: the verifier clears it before re-deriving.
+    const forged = structuredClone(solver);
+    forged.verified = true;
+    const impossible = structuredClone(plan!.allocations);
+    impossible[0]!.quantity += 5_000;
+    expect(()=>verifyAllocations(snapshot,plan!.options,forged,impossible)).toThrow(/verification failed/i);
+    expect(forged.verified).toBe(false);
+    // An honest replay earns the stamp back.
+    const honest = structuredClone(solver);
+    honest.verified = false;
+    expect(verifyAllocations(snapshot,plan!.options,honest,plan!.allocations).solver).toBe(honest);
+    expect(honest.verified).toBe(true);
+  });
+
+  it('refuses evidence that reports no usable incumbent',async()=>{
+    const snapshot = transportation();
+    const {solver,plan} = await runSolver(request(snapshot,{},{objective:'cost',targetPct:100}));
+    for(const status of ['Infeasible','Unbounded','Solver error'] as const){
+      const forged = structuredClone(solver);
+      forged.status = status;
+      expect(()=>verifyAllocations(snapshot,plan!.options,forged,plan!.allocations)).toThrow(/no solver incumbent/i);
+      expect(forged.verified).toBe(false);
+    }
+  });
+
+  it('counts allocations already committed on the snapshot against dated capacity',async()=>{
+    // 40 units already depart L1 on day 0, which exhausts both the lane and W1's daily handling.
+    const committed = build({
+      products:[{id:'P1',saleCents:10000}],
+      warehouses:[{id:'W1',capacity:1000,dailyCapacity:40}],
+      inventory:[{warehouseId:'W1',sku:'P1',quantity:60}],
+      lanes:[{id:'L1',from:'W1',to:'Z1',days:1,capacity:40,unitCents:100}],
+      orders:[{id:'O1',sku:'P1',quantity:100,dueDay:5,zone:'Z1'}],
+    });
+    committed.orders[0]!.fulfilled = 40;
+    committed.orders[0]!.allocations = [{orderId:'O1',sku:'P1',quantity:40,source:'W1',warehouseId:'W1',
+      laneIds:['L1'],laneDepartures:[0],arrivalDay:1,unitCents:100,purchase:false}];
+    const {solver,plan} = await runSolver(request(committed,{},{objective:'service',targetPct:0}));
+    expect(solver.verified).toBe(true);
+    // Day 0 is fully reserved, so every new departure must be pushed to a later day.
+    expect(plan!.allocations.every(a=>a.laneDepartures[0]! >= 1)).toBe(true);
+    expect(plan!.allocations.reduce((n,a)=>n+a.quantity,0)).toBe(60);
+    for(const a of plan!.allocations) expect(a.quantity).toBeLessThanOrEqual(40);
+    // A hand-written plan that reuses the reserved day must be refused.
+    const clash = [{orderId:'O1',sku:'P1',quantity:10,source:'W1',warehouseId:'W1',
+      laneIds:['L1'],laneDepartures:[0],arrivalDay:1,unitCents:100,purchase:false}];
+    expect(()=>verifyAllocations(committed,plan!.options,structuredClone(solver),clash))
+      .toThrow(/route capacity|warehouse throughput/i);
+  });
+
+  it('refuses two allocations that jointly exceed one supplier release limit',async()=>{
+    const snapshot = supplierAllocation();
+    const {solver} = await runSolver(request(snapshot,{},{objective:'service'}));
+    const evidence = structuredClone(solver);
+    // S1 may release 30 units in total; these two lines ask for 40 between them.
+    const greedy = [20,20].map(quantity=>({orderId:'O1',sku:'P1',quantity,source:'S1',warehouseId:'W1',
+      laneIds:['IN1','OUT'],laneDepartures:[0,0],arrivalDay:1,unitCents:250,purchase:true}));
+    expect(()=>verifyAllocations(snapshot,optionsSchema.parse({budgetCents:100_000_000}),evidence,greedy))
+      .toThrow(/supplier capacity/i);
+  });
+
+  it('decrements supplier release capacity in the plan it returns',async()=>{
+    const snapshot = supplierAllocation();
+    const {plan} = await runSolver(request(snapshot,{},{objective:'service'}));
+    for(const row of plan!.remainingSuppliers){
+      const opening = snapshot.suppliers.find(p=>p.id===row.id&&p.sku===row.sku)!.quantity;
+      const bought = plan!.allocations.filter(a=>a.purchase&&a.source===row.id&&a.sku===row.sku)
+        .reduce((n,a)=>n+a.quantity,0);
+      expect(row.quantity).toBe(opening-bought);
+      expect(row.quantity).toBeGreaterThanOrEqual(0);
+    }
+    // The snapshot the solver was handed is never mutated in place.
+    expect(snapshot.suppliers.find(p=>p.id==='S1')!.quantity).toBe(30);
   });
 });

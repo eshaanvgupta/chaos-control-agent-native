@@ -7,6 +7,8 @@ function check(condition:unknown, label:string): asserts condition {
 }
 /** Reconstruct the physical schedule independently of the MIP matrix and its reported primal residuals. */
 export function verifyAllocations(s:Snapshot, options:Options, evidence:SolverEvidence, allocations:Allocation[]):Plan {
+  // The stamp is issued here and nowhere else, so no caller can assert verification it did not earn.
+  evidence.verified=false;
   const g=settingsSchema.parse(evidence.settings), o=optionsSchema.parse(options);
   check(g.reserveCents<=g.cashCents,'opening cash is below reserve');
   check(['Optimal','Feasible','Time limit reached'].includes(evidence.status),'no solver incumbent');
@@ -57,6 +59,7 @@ export function verifyAllocations(s:Snapshot, options:Options, evidence:SolverEv
   }
   const metrics=evaluate(s,allocations,cost);
   check(metrics.fulfilledUnits-metrics.lateUnits>=Math.ceil(metrics.units*g.targetPct/100),'minimum on-time unit service');
+  evidence.verified=true;
   return {
     strategy:'OPTIMIZED',options:o,allocations,remainingInventory,remainingSuppliers,metrics,solver:evidence,
     reasons:s.orders.filter(r=>r.fulfilled+(scheduled.get(r.id)??0)<r.quantity).slice(0,20).map(r=>`${r.id}: on-time units remain unserved in this solution.`),

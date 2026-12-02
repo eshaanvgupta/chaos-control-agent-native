@@ -53,8 +53,8 @@ export function solveModel(highs:Highs, input:SolverRequest):SolverResult {
       evidence.objectiveValue=native.getObjectiveValue();
       const gap=native.info.get('mip_gap');
       evidence.gap=typeof gap==='number' && Number.isFinite(gap)?gap:null;
+      // verifyAllocations issues evidence.verified itself; solveModel never asserts it.
       const plan=verifyAllocations(request.snapshot,request.options,evidence,allocations);
-      evidence.verified=true;
       return finish('Rechecked stock, sourcing, every dated lane, warehouse, deadline, service target and cash limit.',plan);
     } finally { native.dispose(); }
   } catch(error) {
