@@ -41,12 +41,20 @@ Legend: **[x]** done and verified · **[~]** done, not fully verified · **[!]**
 - [x] README rewritten for the new product identity.
 - [x] Dependency audit; confirmed no vulnerable package reaches the static bundle.
 
+- [x] `tests/pages/apocalypse.spec.ts` - browser end-to-end for the new screens. 9 Playwright
+      tests pass against the real static build (solver, sweep, cascade, Monte Carlo, finance,
+      council, debrief, mobile layout).
+- [x] Capture and visually inspect 8 screenshots of the running application. Two defects found and
+      fixed: `.cc dl` specificity collapsing the solver-evidence grid, and a malformed `+-67.5 pp`
+      delta in the benchmark sentence. Both now have regression assertions.
+- [x] Raise the HiGHS time limit from 4s to 12s so the browser edition can prove optimality. The
+      WebAssembly worker needs ~9.7s on the 240-order dataset where Node needs ~0.7s; at 4s the
+      browser honestly reported "Time limit reached" instead of "Optimal".
+
 ## Not done this session
 
-- [ ] **Run Playwright end-to-end suites.** Browser binaries are not installed.
-      `pnpm exec playwright install chromium && pnpm test:e2e`
-- [ ] **Capture screenshots of the December interface.** The images in `docs/screenshots/` are from
-      the November build and do not show the Strategy Laboratory or the rehearsal console.
+- [ ] **Run the full-application end-to-end suite** (`tests/e2e/journeys.spec.ts`). It needs the
+      Agent-Native dev server and a database. The browser-edition suites were run instead.
 - [ ] **Record the demonstration video.** Script and storyboard are ready in
       `submission/kiroween/`. No footage has been shot and none has been fabricated.
 - [ ] Move the three-policy trajectory recomputation off the main thread. Imperceptible at the

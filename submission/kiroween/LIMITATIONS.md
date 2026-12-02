@@ -2,17 +2,28 @@
 
 Stated plainly, because a limit found by a judge instead of the author costs more than it saves.
 
+## Verified in this session
+
+- **Nine browser end-to-end tests pass** against the real static build in headless Chromium,
+  including the HiGHS solve, the sensitivity sweep, Monte Carlo, approval and execution, import,
+  export, persistence across reload and a 390px mobile layout check. See `TEST_RESULTS.md`.
+- **Eight screenshots were captured from the running application** and visually inspected. Two
+  defects were found that way and fixed: a `.cc dl` rule in the original stylesheet was
+  out-specifying the new grid rules and collapsing the solver-evidence strip to two uneven
+  columns, and the benchmark comparison sentence rendered a malformed `+-67.5 pp` delta. Both now
+  have regression coverage.
+
 ## Not verified in this session
 
-- **Playwright end-to-end suites were not run.** The browser binaries are not installed in this
-  environment. The specs exist and are unmodified; they are not claimed as passing.
-- **No screenshots were captured from a running browser in this session,** so the repository's
-  screenshot directory still holds images from the November 2026 build. The December interface
-  changes - the Strategy Laboratory and the rehearsal console - are therefore not pictured.
+- **The full-application end-to-end suite (`tests/e2e/journeys.spec.ts`) was not run.** It needs
+  the Agent-Native dev server and a database. The browser-edition suites were run instead.
 - **No demonstration video was produced.** The script and storyboard are written and ready to
   shoot; no footage exists, and none has been faked.
 - **The branch has not been deployed.** Publishing requires the owner's authorisation. Build
   artefacts and exact instructions are provided instead of a false claim of a live URL.
+- **A floating "START AI SERVICE" button in the browser edition overlays the bottom-right of the
+  viewport** and can sit over content while scrolling. It is pre-existing browser-edition chrome,
+  not a defect in the new screens, and it is noted rather than silently left.
 
 ## Known modelling limits
 

@@ -38,8 +38,9 @@ author · **[no]** not done.
 | Integration tests | [done] | 6, against real PGlite |
 | Mathematical benchmarks | [done] | 12, one by exhaustive enumeration |
 | Performance measurements | [done] | `.tmp/performance.json` |
-| Browser end-to-end | [no] | Playwright binaries not installed; specs exist, not run |
-| Visual screenshot inspection | [no] | Not captured this session |
+| Browser end-to-end | [done] | 9 Playwright tests pass against the real static build |
+| Visual screenshot inspection | [done] | 8 screenshots captured and inspected; 2 defects found and fixed |
+| Full-application end-to-end | [no] | `tests/e2e/journeys.spec.ts` needs the dev server and a database |
 
 ## Kiro
 
@@ -77,10 +78,9 @@ author · **[no]** not done.
 | 1 | **Apply an open-source licence** | [blocked] | Grants irrevocable rights over the author's pre-existing work. `LICENSE.proposed` is ready. |
 | 2 | **Deploy the branch** | [blocked] | Publishing externally needs the owner's authorisation. The original deployment must not be overwritten. |
 | 3 | **Record the demonstration video** | [no] | Script and storyboard ready; no footage shot, none fabricated. |
-| 4 | **Run Playwright end-to-end** | [partial] | `pnpm exec playwright install chromium && pnpm test:e2e` |
-| 5 | **Capture current screenshots** | [no] | Existing images predate the December interface. |
-| 6 | **Confirm Kiroween eligibility against the live rules** | [blocked] | The rules at https://kiroween.devpost.com/rules were not retrieved in this session, so **no claim is made here about eligibility, deadlines, video length or category requirements**. The author must read them and confirm. No organizer approval has been sought or granted. |
-| 7 | **Confirm Builder.io hackathon terms allow this** | [blocked] | Author's knowledge, not verifiable from the repository. |
+| 4 | **Run the full-application end-to-end suite** | [partial] | Browser-edition suites pass; `tests/e2e/journeys.spec.ts` needs `pnpm dev` and a database. |
+| 5 | **Confirm Kiroween eligibility against the live rules** | [blocked] | The rules at https://kiroween.devpost.com/rules were not retrieved in this session, so **no claim is made here about eligibility, deadlines, video length or category requirements**. The author must read them and confirm. No organizer approval has been sought or granted. |
+| 6 | **Confirm Builder.io hackathon terms allow this** | [blocked] | Author's knowledge, not verifiable from the repository. |
 
 **DEPLOYMENT_STATUS: not deployed.** No public URL exists for the
 `kiroween-apocalypse-protocol` branch at the time of writing.

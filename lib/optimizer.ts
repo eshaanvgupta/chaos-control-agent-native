@@ -27,7 +27,7 @@ export function solveModel(highs:Highs, input:SolverRequest):SolverResult {
     evidence.variables=columns.length;evidence.constraints=labels.length;
     const native=highs.createModel();
     try {
-      native.options.set({output_flag:false,random_seed:0,time_limit:4,mip_rel_gap:0,mip_abs_gap:0});
+      native.options.set({output_flag:false,random_seed:0,time_limit:12,mip_rel_gap:0,mip_abs_gap:0});
       native.passModel({...data,sense:highs.constants.objectiveSense.maximize});
       native.run();
       const status=native.getModelStatus(), codes=highs.constants.modelStatus;

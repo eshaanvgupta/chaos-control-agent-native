@@ -18,8 +18,10 @@ Browser demo (November 2026 build): https://eshaanvgupta.github.io/chaos-control
 
 ![Command center](docs/screenshots/command-center.png)
 
-> The screenshots in `docs/screenshots/` are from the November 2026 build. They do not yet show
-> the Strategy Laboratory or the rehearsal console added in December.
+> Screenshots of the Strategy Laboratory, cascade replay, Monte Carlo, financial war room,
+> intelligence council and mission debrief in `docs/screenshots/` were captured from the running
+> December build by the Playwright suite. `command-center.png`, `operations-world.png` and
+> `mobile.png` are still from the November build.
 
 ## The problem
 
@@ -144,12 +146,14 @@ pnpm test                                             # 99 tests in 9 files
 FC_RUNS=1500 pnpm vitest run tests/properties.test.ts # ~14,000 generated cases
 pnpm vitest run tests/benchmarks.test.ts              # mathematical validation
 pnpm vitest run tests/performance.test.ts             # writes .tmp/performance.json
-pnpm test:e2e                                         # Playwright (browsers must be installed)
+pnpm build:pages && pnpm preview:pages                # then, in another shell:
+pnpm exec playwright test --config playwright.pages.config.ts   # 9 browser tests, all passing
 ```
 
 ## Limitations
 
-Playwright suites were not run in the latest session and no demonstration video exists. Routing is
+No demonstration video exists. The full-application end-to-end suite was not run (it needs the dev
+server and a database); the nine browser-edition tests were. Routing is
 limited to one intermediate warehouse; correlation is per-event occurrence only; corridors are
 single-product; no real FX is implied. Survival probability is **model-conditional**, not a
 calibrated forecast. All shipped datasets are synthetic.

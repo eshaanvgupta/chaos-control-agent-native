@@ -57,14 +57,16 @@ All three are fixed and the fixes are disclosed in
 | Financial reconciliation | 0-cent discrepancy across all 8 missions |
 | Type checking | clean, strict with `exactOptionalPropertyTypes` |
 | Builds | both the server application and the static edition |
+| Browser end-to-end | 9 Playwright tests passing against the real static build |
+| Screenshots | 8 captured from the running app and inspected; 2 defects found and fixed |
 | Solver | Optimal, MIP gap 0, 6,870 variables, residual 0 |
 
 ## Not verified, not claimed
 
-Playwright end-to-end suites were not run (browser binaries absent). No screenshots were captured
-this session. No demonstration video exists. The branch is not deployed. **The repository has no
-licence file, which is a submission blocker** - a proposed MIT text is prepared but deliberately
-not applied.
+The full-application end-to-end suite was not run (it needs the dev server and a database); the
+browser-edition suites were. No demonstration video exists. The branch is not deployed. **The
+repository has no licence file, which is a submission blocker** - a proposed MIT text is prepared
+but deliberately not applied.
 
 Kiroween eligibility rules were not retrieved in this session, so **no claim is made about
 eligibility, deadlines or category requirements**, and no organizer approval has been sought or

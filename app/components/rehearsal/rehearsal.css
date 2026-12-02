@@ -117,7 +117,7 @@ section.rh-panel.rh-inset{padding:19px 20px}
 .rh-network path{transition:opacity .2s}
 .rh-inspect{padding:17px 18px;display:flex;flex-direction:column;gap:13px}
 .rh-inspect>strong{font-size:15px;letter-spacing:-.02em}
-.rh-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:0}
+.rh-shell dl.rh-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:0}
 .rh-dl>div{display:flex;flex-direction:column;gap:4px;padding:11px 13px;background:#0c141a;border:1px solid var(--line);border-radius:5px}
 .rh-dl dt{font:9px 'IBM Plex Mono',monospace;letter-spacing:.9px;text-transform:uppercase;color:var(--dim);line-height:1.5}
 .rh-dl dt[title]{cursor:help;border-bottom:1px dotted #55666c;align-self:flex-start}

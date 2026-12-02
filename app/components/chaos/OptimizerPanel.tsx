@@ -182,7 +182,7 @@ export function OptimizerPanel({id,snapshot,branchId,options,rows,onReview,onExe
           <td className={b.contributionCents<0?'opt-bad':undefined}>{money(b.contributionCents)}</td>
           <td>{money(b.exposureCents)}</td><td>{b.runtimeMs} ms</td></tr>)}</tbody></table></div>
       {best?<p className="opt-delta">Against the strongest heuristic ({best.reference.name}): {best.units>=0?'+':''}{best.units.toLocaleString()} fulfilled
-        units, {best.service-0>=0?'+':''}{(best.service-best.reference.service).toFixed(1)} pp on-time service,
+        units, {best.service>=0?'+':''}{best.service.toFixed(1)} pp on-time service,
         {' '}{best.cost>=0?'+':''}{money(best.cost)} recovery cost and {best.contribution>=0?'+':''}{money(best.contribution)} incremental
         contribution. {best.contribution<0?'The exact model is behind the heuristic on contribution under this objective — the selected objective is not contribution.':'Differences come from the chosen objective, not from a different dataset.'}</p>
         :<p className="opt-fine">Solve the model to add the mixed-integer row and the measured comparison.</p>}

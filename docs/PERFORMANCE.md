@@ -20,12 +20,24 @@ Dataset: the seeded demonstration business - 18 SKUs, 3 warehouses, 4 suppliers,
 Model size is identical across objectives: **6,870 integer decision variables, 487 constraints**.
 Every run below reported MIP gap `0`.
 
-| Objective | Status | Solver time | Wall time | Allocation lines | On-time service |
-| --- | --- | --- | --- | --- | --- |
-| balanced | Optimal | 538.3 ms | 574.1 ms | 259 | 98.3% |
-| cost | Optimal | 50.4 ms | 50.5 ms | 0 | 0% |
-| service | Optimal | 605.6 ms | 605.7 ms | 253 | 97.9% |
-| profit | Optimal | 420.0 ms | 420.2 ms | 258 | 98.3% |
+| Objective | Status | Solver time (Node) | Allocation lines | On-time service |
+| --- | --- | --- | --- | --- |
+| balanced | Optimal | 711.2 ms | 259 | 98.3% |
+| cost | Optimal | 69.2 ms | 0 | 0% |
+| service | Optimal | 719.7 ms | 253 | 97.9% |
+| profit | Optimal | 443.8 ms | 258 | 98.3% |
+
+### The browser is roughly 13x slower than Node on the same model
+
+Measured in headless Chromium against the static build, same 240-order dataset, `balanced`
+objective: **9,672.9 ms**, status `Optimal`, gap `0.0000%`, residual `0.00e+0`, 237 allocation
+lines, independent re-verification `Passed`.
+
+The solver time limit is therefore **12 seconds**, not 4. At a 4-second limit the browser returned
+a feasible incumbent and correctly reported `Time limit reached`; the honest status was right, but
+the product is far more convincing when the solver can finish the proof. The client-side worker
+timeout remains 30 seconds, so the work is still bounded. This difference between editions is real
+and is reported rather than averaged away.
 
 The `cost` row solves in a tenth of the time and ships nothing because it was run with no service
 floor; minimising cost with no delivery requirement is solved by inactivity. It is included rather
