@@ -1,20 +1,42 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { IconArrowUpRight,IconPlayerPlay,IconArrowRight,IconHexagonLetterC,IconGitFork,IconShieldCheck,IconChartArcs,IconX } from '@tabler/icons-react';
+import { IconArrowRight, IconArrowUpRight, IconPlayerPlay } from '@tabler/icons-react';
 import { Network } from '@/components/chaos/Network';
-import { Dialog,DialogContent,DialogTitle,DialogDescription } from '@/components/ui/dialog';
 import { seedSnapshot } from '../../lib/seed';
-import { disrupt,optimize } from '../../lib/engine';
-const seed=disrupt(seedSnapshot(),'supplier-outage','SUP-1',7);
-export function meta(){return [{title:'CHAOS//CONTROL — The future is playable.'},{name:'description',content:'A playable operations digital twin. Import your business, simulate disruption, compare feasible recovery plans, and approve a better future.'}];}
-export default function Landing(){const [how,setHow]=useState(false);return <div className="cc landing">
-  <nav className="landing-nav"><a href="/" className="brand"><span className="brand-symbol">◈</span> CHAOS<span>//</span>CONTROL</a><div><a href="#how">The system</a><a href="#missions">Missions</a><Link to="/control">Command center <IconArrowUpRight size={15}/></Link></div></nav>
-  <main><section className="landing-hero"><div className="hero-copy"><div className="overline"><span className="live-dot"/> AGENT-NATIVE OPERATIONS INTELLIGENCE</div><h1>Your business<br/>is on <em>fire.</em><br/><span>Play the future.</span></h1><p>A supplier goes dark. Orders keep coming.<br/>Turn operational chaos into a recovery plan you can see, test, and control.</p><form method="post" action="/guest/start"><button className="cc-button primary big" type="submit">ENTER COMMAND CENTER <IconArrowRight size={20}/></button></form><div className="hero-links"><button onClick={()=>setHow(true)}><IconPlayerPlay size={15}/> Watch how it works</button><span>No account. No paid API key.</span></div></div>
-  <div className="hero-world"><div className="hero-orbit">THE FUTURE IS<br/><strong>PLAYABLE.</strong></div><Network snapshot={seed} compact/><div className="hero-signal"><span className="status-chip coral">INCIDENT DETECTED</span><strong>Helix Industries is offline.</strong><span>7-day disruption · {optimize(seed,'BASELINE').metrics.totalOrders-optimize(seed,'BASELINE').metrics.onTimeOrders} orders at risk</span><i className="signal-line"/></div></div></section>
-  <div className="landing-marquee"><span>OBSERVE THE SYSTEM</span><b>↗</b><span>FORK THE FUTURE</span><b>↗</b><span>APPROVE THE OUTCOME</span><b>↗</b><span>STAY IN CONTROL</span></div>
-  <section id="how" className="landing-system"><div><div className="overline">SERIOUS OPERATIONS. PLAYABLE INTERFACE.</div><h2>Predict the collapse.<br/><em>Rewrite the outcome.</em></h2></div><p>Built for retailers, inventory teams, and operations classrooms. Connect inventory, orders, suppliers, and routes. Explore the consequences of a decision before committing it to your internal model.</p><div className="feature-row">{[[IconChartArcs,'01','See the chain reaction','A living network turns stock, capacity, and deadlines into a system you can understand.'],[IconGitFork,'02','Try a different future','Isolated snapshots let you compare recovery costs, delivery windows, and trade-offs.'],[IconShieldCheck,'03','You hold the controls','Shared agent tools investigate and plan. A human approves every recovery execution.']].map(([Icon,n,title,copy]:any)=><article key={n}><Icon size={30}/><small>{n} / SYSTEM CAPABILITY</small><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
-  <section id="missions" className="landing-missions"><div className="section-heading"><div><div className="overline">THREE WAYS THE WORLD GOES WRONG</div><h2>Choose your crisis.</h2></div><span className="mono">REPRODUCIBLE DATA / REAL CONSTRAINTS</span></div><div className="mission-grid">{[['01','OPERATION: BLACKOUT','A seven-day supplier outage. A queue that won’t wait.','SUPPLY FAILURE'],['02','THE DEMAND TSUNAMI','Twice the demand. Exactly the same resources.','DEMAND SHOCK'],['03','CASCADE FAILURE','A warehouse closes as transport costs spiral.','COMPOUND INCIDENT']].map(([n,title,copy,tag])=><form key={n} method="post" action={`/guest/start?mission=${n==='01'?'BLACKOUT':n==='02'?'TSUNAMI':'CASCADE'}`}><button className={`mission-card mission-${n}`}><span>{tag}<IconArrowUpRight size={20}/></span><b>{n}</b><h3>{title}</h3><p>{copy}</p><strong>PLAY THIS CRISIS <IconArrowRight size={17}/></strong></button></form>)}</div></section>
-  <section className="landing-bottom"><div><div className="overline">CONNECT YOUR EMPIRE</div><h2>Your data.<br/>Your next best move.</h2><p>Bring six related CSV tables, map your columns, validate the references, and create a private operational model. Forecasts disclose assumptions; no external purchases or shipments are sent.</p></div><form method="post" action="/guest/start?view=data"><button className="cc-button primary big">IMPORT YOUR BUSINESS <IconArrowUpRight size={19}/></button></form></section>
-  </main><footer><a href="/" className="brand">CHAOS<span>//</span>CONTROL</a><span>Built with Agent-Native · Human command. Mathematical clarity.</span><Link to="/control">Launch system ↗</Link></footer>
-  <Dialog open={how} onOpenChange={setHow}><DialogContent className="cc cc-dialog"><DialogTitle>60 seconds to a better future.</DialogTitle><DialogDescription>Every step operates on the actual simulation state.</DialogDescription><ol className="how-steps"><li>Enter a private guest command center and start Operation: Blackout.</li><li>Inject the supplier outage. Inspect the network and computed risk.</li><li>Calculate three plans in Strategy Lab. Adjust budget and priority weight.</li><li>Fork a what-if future and compare its forecasts.</li><li>Approve a plan, execute the internal simulation, and inspect the audit report.</li></ol><form method="post" action="/guest/start"><button className="cc-button primary">PLAY THE FIRST CRISIS <IconArrowRight size={17}/></button></form></DialogContent></Dialog>
-  </div>;}
+import { disrupt, optimize } from '../../lib/engine';
+import { MISSIONS } from '../../lib/rehearsal/config';
+import '../protocol.css';
+
+const world = disrupt(seedSnapshot(), 'supplier-outage', 'SUP-1', 7);
+const source = 'https://github.com/eshaanvgupta/chaos-control-agent-native';
+export function meta() {
+  return [{title:'CHAOS//CONTROL: APOCALYPSE PROTOCOL'}, {name:'description', content:'Rehearse operational disruptions, optimize recovery and trace the financial consequences of each decision.'}];
+}
+export default function Landing() {
+  const [selected, setSelected] = useState('SUP-1');
+  const projection = useMemo(() => optimize(world, 'BASELINE'), []);
+  const supplier = world.suppliers.find(s => s.id === selected);
+  const warehouse = world.warehouses.find(w => w.id === selected);
+  const outstanding = world.orders.filter(o => o.zone === selected).reduce((n,o) => n + o.quantity-o.fulfilled, 0);
+  return <div className="cc landing protocol-landing">
+    <nav className="landing-nav"><a className="brand" href="/">◈ CHAOS<span>//</span>CONTROL</a><div><a href="#missions">Missions</a><form method="post" action="/guest/start"><button className="text-action">ENTER COMMAND CENTER</button></form></div></nav>
+    <main>
+      <section className="landing-hero">
+        <div className="hero-copy"><div className="overline"><i className="live-dot"/> APOCALYPSE PROTOCOL</div>
+          <h1>Don't predict the apocalypse.<br/><em>Rehearse it.</em></h1>
+          <p>Every business has a breaking point. Find yours before reality does.</p>
+          <div className="protocol-actions"><form method="post" action="/guest/start?rehearse=apocalypse"><button className="cc-button primary big">ENTER THE APOCALYPSE <IconArrowRight size={20}/></button></form>
+            <form method="post" action="/guest/start?view=data"><button className="cc-button">IMPORT YOUR BUSINESS <IconArrowUpRight size={17}/></button></form></div>
+          <div className="hero-links"><form method="post" action="/guest/start?rehearse=apocalypse&guided=1"><button><IconPlayerPlay size={16}/> Run guided demonstration</button></form><span>No account or API key required.</span></div>
+        </div>
+        <div className="hero-world"><div className="hero-orbit">LIVE MODEL<br/><strong>BLACKOUT</strong></div><Network snapshot={world} selected={selected} onSelect={setSelected} allocations={projection.allocations} compact/>
+          <div className="hero-signal" aria-live="polite"><span className="status-chip coral">SYNTHETIC NETWORK</span><strong>{supplier?.name ?? warehouse?.name ?? selected}</strong><span>{supplier ? supplier.leadDays+' days to release stock' : warehouse ? warehouse.dailyCapacity+' units of daily handling capacity' : outstanding+' outstanding units'}</span></div>
+        </div>
+      </section>
+      <section id="how" className="landing-system"><div><div className="overline">BUSINESS SURVIVAL INTELLIGENCE</div><h2>What breaks first?<br/><em>What buys time?</em></h2></div><p>Follow a disruption from supplier capacity to warehouse stock, customer service and cash. Compare recovery schedules in Strategy Lab. Replay the same uncertainty across fixed policies in the Survival Lab.</p></section>
+      <section id="missions" className="landing-missions"><div className="section-heading"><div><div className="overline">EIGHT SYNTHETIC BUSINESS SCENARIOS</div><h2>Choose your crisis.</h2></div></div>
+        <div className="mission-grid protocol-missions">{MISSIONS.map((m,i)=><form method="post" action={'/guest/start?rehearse='+m.id} key={m.id}><button className={'mission-card mission-0'+(1+i%3)}><span>MISSION {String(i+1).padStart(2,'0')} <IconArrowUpRight size={18}/></span><h3>{m.name}</h3><p>{m.briefing}</p><strong>START REHEARSAL <IconArrowRight size={15}/></strong></button></form>)}</div>
+      </section>
+    </main><footer><Link to="/" className="brand">CHAOS<span>//</span>CONTROL</Link><a href={source+'/blob/kiroween-apocalypse-protocol/README.md'} target="_blank" rel="noreferrer">Project documentation ↗</a><a href={source} target="_blank" rel="noreferrer">Original GitHub repository ↗</a></footer>
+  </div>;
+}

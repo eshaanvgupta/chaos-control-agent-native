@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { SolverEvidence } from './optimizer-settings';
 
 const id = z.string().trim().min(1).max(80);
 const quantity = z.number().int().min(0).max(1_000_000);
@@ -29,7 +30,7 @@ export const optionsSchema = z.object({
 });
 export type Options = z.infer<typeof optionsSchema>;
 export type Metrics = { totalOrders:number; fulfilledOrders:number; onTimeOrders:number; units:number; fulfilledUnits:number; lateUnits:number; costCents:number; exposureCents:number; stockouts:number; health:number; service:number; uncertainty:string; rating:string };
-export type Plan = { strategy:Strategy|'BASELINE'; allocations:Allocation[]; metrics:Metrics; remainingInventory:Snapshot['inventory']; remainingSuppliers:Snapshot['suppliers']; reasons:string[]; assumptions:string[]; options:Options };
+export type Plan = { strategy:Strategy|'BASELINE'|'OPTIMIZED'; solver?:SolverEvidence; allocations:Allocation[]; metrics:Metrics; remainingInventory:Snapshot['inventory']; remainingSuppliers:Snapshot['suppliers']; reasons:string[]; assumptions:string[]; options:Options };
 
 export function validateSnapshot(input:unknown):Snapshot {
   const s = snapshotSchema.parse(input);

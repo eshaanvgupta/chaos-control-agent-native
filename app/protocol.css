@@ -1,0 +1,13 @@
+.protocol-landing .landing-hero{background:radial-gradient(ellipse at 80% 44%,#20372b70,transparent 45%);overflow:hidden}
+.protocol-landing .hero-copy h1{font-size:clamp(43px,4.9vw,76px);max-width:9.8em}
+.protocol-landing .hero-copy>p{max-width:27em}
+.protocol-actions,.protocol-landing .hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.protocol-landing .hero-world .hero-signal{pointer-events:none}
+.protocol-missions .mission-card{height:100%;min-height:210px}
+.protocol-landing .landing-nav form,.protocol-actions form,.protocol-landing .hero-links form{margin:0}
+.protocol-landing footer a:focus-visible,.cc :focus-visible{outline:2px solid #bbf363;outline-offset:3px}
+.protocol-callout{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 22px;margin-bottom:16px;border-left:3px solid #b9ed57}
+.protocol-callout p{margin:4px 0;color:#b7c7cb}
+@media(min-width:850px){.protocol-missions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:800px){.protocol-landing .hero-copy h1{font-size:clamp(42px,10vw,64px)}.protocol-landing .landing-nav>div{display:flex}.protocol-landing .hero-world{margin-inline:0}.protocol-landing .landing-nav form button{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.cc *, .cc *::before,.cc *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

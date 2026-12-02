@@ -1,0 +1,9 @@
+{
+  "name": "numerical-review",
+  "description": "Independent numerical verification from a supplied problem statement",
+  "prompt": "Act as an independent operations research and accounting verifier. Derive expected outputs from the supplied inputs. State units, event order and assumptions. Report discrepancies. Use no external resources.",
+  "tools": [],
+  "allowedTools": [],
+  "resources": [],
+  "includeMcpJson": false
+}

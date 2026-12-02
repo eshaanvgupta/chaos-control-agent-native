@@ -3,7 +3,9 @@ import { isDeepStrictEqual } from 'node:util';
 import { and, desc, eq } from 'drizzle-orm';
 import { getDb, schema } from '../db';
 import { applyPlan, disrupt, optimize, risks, type incidentKinds } from '../../lib/engine';
-import { optionsSchema, validateSnapshot, type Options, type Snapshot } from '../../lib/model';
+import { validateSnapshot, type Options, type Snapshot } from '../../lib/model';
+import { reconstructPlan } from '../../lib/optimizer-verify';
+import type { Perturbation, SolverSettings } from '../../lib/optimizer-settings';
 import { seedSnapshot } from '../../lib/seed';
 
 export function identity(ctx?:ActionRunContext){return ctx?.userEmail??fail('Sign in or start a private guest session.',{statusCode:401,errorCode:'unauthenticated'});}
@@ -43,6 +45,27 @@ export async function generatePlans(id:string,ctx:ActionRunContext|undefined,opt
   const rows=(['ECONOMY','BALANCED','RESCUE'] as const).map(strategy=>({id:crypto.randomUUID(),workspaceId:id,ownerEmail:w.ownerEmail,branchId:branchId??null,baseRevision,plan:optimize(snapshot,strategy,options),approved:false,applied:false,rejected:false,createdAt:new Date().toISOString()}));
   await getDb().transaction(async tx=>{await tx.insert(schema.plans).values(rows);await tx.insert(schema.events).values({id:crypto.randomUUID(),workspaceId:id,ownerEmail:w.ownerEmail,actor:ctx?.caller??'unknown',kind:'plans-generated',revision:w.revision,details:{planIds:rows.map(r=>r.id),branchId:branchId??null,options},createdAt:new Date().toISOString()});});return rows;
 }
+export async function solveRecovery(id:string,ctx:ActionRunContext|undefined,options:Options,settings:SolverSettings,perturbation:Perturbation,branchId?:string){
+  const w=await workspace(id,ctx);
+  let source=w.snapshot;
+  if(branchId){
+    const [b]=await getDb().select().from(schema.branches).where(and(eq(schema.branches.id,branchId),eq(schema.branches.workspaceId,id),eq(schema.branches.ownerEmail,w.ownerEmail))).limit(1);
+    if(!b || b.baseRevision!==w.revision) fail('Branch is unavailable or stale.',{statusCode:409});
+    source=b.snapshot;
+  }
+  const {runSolver}=await import('./optimizer-runtime');
+  const result=await runSolver({snapshot:source,options,settings,perturbation});
+  const plan=result.plan;
+  if(!plan || perturbation!=='base') return {...result,id:null};
+  const planId=crypto.randomUUID(),createdAt=new Date().toISOString();
+  await getDb().transaction(async tx=>{
+    const [current]=await tx.select({revision:schema.workspaces.revision}).from(schema.workspaces).where(and(eq(schema.workspaces.id,id),eq(schema.workspaces.ownerEmail,w.ownerEmail))).for('update');
+    if(current?.revision!==w.revision) fail('Workspace changed during solve. Recompute the plan.',{statusCode:409});
+    await tx.insert(schema.plans).values({id:planId,workspaceId:id,ownerEmail:w.ownerEmail,branchId:branchId??null,baseRevision:w.revision,plan,approved:false,applied:false,rejected:false,createdAt});
+    await tx.insert(schema.events).values({id:crypto.randomUUID(),workspaceId:id,ownerEmail:w.ownerEmail,actor:ctx?.caller??'unknown',kind:'plan-solved',revision:w.revision,details:{planId,branchId:branchId??null,objective:settings.objective,status:result.solver.status},createdAt});
+  });
+  return {...result,id:planId};
+}
 export async function findPlan(id:string,planId:string,ctx?:ActionRunContext){
   const w=await workspace(id,ctx);const [p]=await getDb().select().from(schema.plans).where(and(eq(schema.plans.id,planId),eq(schema.plans.workspaceId,id),eq(schema.plans.ownerEmail,w.ownerEmail))).limit(1);
   if(!p)fail('Plan not found.',{statusCode:404});return {w,p};
@@ -59,7 +82,7 @@ export async function executePlan(id:string,planId:string,ctx?:ActionRunContext)
   if(w.revision!==p.baseRevision)fail('Approval is stale. Recompute and approve against the current revision.',{statusCode:409,errorCode:'stale_plan'});
   let source=w.snapshot;
   if(p.branchId){const [b]=await getDb().select().from(schema.branches).where(and(eq(schema.branches.id,p.branchId),eq(schema.branches.ownerEmail,w.ownerEmail))).limit(1);if(!b)fail('Branch no longer exists.',{statusCode:404});source=b.snapshot;}
-  const recomputed=optimize(source,p.plan.strategy,optionsSchema.parse(p.plan.options));
+  const recomputed=reconstructPlan(source,p.plan);
   if(!isDeepStrictEqual(recomputed,p.plan))fail('Stored plan failed deterministic verification.',{statusCode:409,errorCode:'plan_integrity'});
   const after=applyPlan(source,recomputed);
   return getDb().transaction(async tx=>{

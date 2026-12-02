@@ -91,7 +91,7 @@ function viewForPath(pathname: string): string {
 }
 
 function pathForView(view?: string): string {
-  if(['control','overview','world','crisis','strategy','futures','data','reports','agent-console'].includes(view??''))return `/control?view=${view==='control'?'overview':view==='agent-console'?'agent':view}`;
+  if(['control','overview','rehearsal','world','crisis','strategy','futures','data','reports','agent-console'].includes(view??''))return `/control?view=${view==='control'?'overview':view==='agent-console'?'agent':view}`;
   switch (view) {
     case "chat":
     case "ask":
