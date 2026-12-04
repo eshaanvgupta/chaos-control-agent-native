@@ -1,4 +1,4 @@
-import quickstartUrl from '../../submission/kiroween/JUDGE_QUICKSTART.md?url';
+import quickstartUrl from '../../README.md?url';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { IconArrowRight, IconArrowUpRight, IconPlayerPlay } from '@tabler/icons-react';

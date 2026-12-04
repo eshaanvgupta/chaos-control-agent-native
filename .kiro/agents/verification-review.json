@@ -15,7 +15,7 @@
     "file://server/lib/**",
     "file://actions/**",
     "file://tests/**",
-    "file://.kiro/steering/**"
+    "file://README.md"
   ],
   "toolsSettings": {},
   "includeMcpJson": false,
@@ -30,7 +30,7 @@
           "./actions/**",
           "./tests/**",
           "./pages/**",
-          "./.kiro/**"
+          "./.kiro/**", "./README.md"
         ],
         "effect": "allow"
       },

@@ -8,7 +8,7 @@ import { seedSnapshot } from '../lib/seed';
 import { draw, makeConfig, simulate, statistics, tailRisk } from '../lib/rehearsal';
 import { infeasible, routingEnumerable, supplierAllocation, transportation, transshipment, workingCapital } from './fixtures';
 
-/** Every benchmark records expected and actual values so docs/MATHEMATICAL_VALIDATION.md cites measurements. */
+/** Every benchmark records expected and actual values for independent comparison. */
 const record:Record<string,unknown> = {};
 afterAll(()=>{ mkdirSync('.tmp',{recursive:true}); writeFileSync('.tmp/validation.json',JSON.stringify(record,null,2)); });
 
