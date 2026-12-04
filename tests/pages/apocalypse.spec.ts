@@ -22,8 +22,13 @@ test('landing page loads and offers no-key entry',async({page})=>{
 });
 
 test('Strategy lab solves a real integer program and reports honest solver evidence',async({page})=>{
-  const errors:string[]=[];
+  const errors:string[]=[],failed:string[]=[],assets:string[]=[];
   page.on('pageerror',e=>errors.push(e.message));
+  page.on('response',r=>{
+    const u=r.url();
+    if(r.status()>=400) failed.push(`${r.status()} ${u}`);
+    else if(/\.(wasm|js|css)(\?|$)/.test(u)) assets.push(u);
+  });
   await openMission(page);
   await page.getByRole('button',{name:'Strategy lab',exact:true}).click();
   await expect(page.getByRole('heading',{name:/Solve the recovery/})).toBeVisible();
@@ -64,6 +69,12 @@ test('Strategy lab solves a real integer program and reports honest solver evide
   expect(delta).toMatch(/[+-]?\d+(\.\d+)? pp on-time service/);
   expect(delta).toContain('fulfilled');
 
+  // Verify all JS, CSS, WASM and worker assets loaded cleanly without auth or API keys.
+  expect(failed).toEqual([]);
+  expect(assets.some(u=>/\.wasm(\?|$)/.test(u))).toBe(true);
+  expect(assets.some(u=>/optimizer-browser\.worker.*\.js(\?|$)/.test(u))).toBe(true);
+  expect(assets.some(u=>/\.css(\?|$)/.test(u))).toBe(true);
+
   await evidence.scrollIntoViewIfNeeded();
   await page.waitForTimeout(250);
   await evidence.screenshot({path:'docs/screenshots/solver-evidence.png'});
@@ -72,6 +83,14 @@ test('Strategy lab solves a real integer program and reports honest solver evide
   await bench.screenshot({path:'docs/screenshots/strategy-benchmark.png'});
   await page.evaluate(()=>window.scrollTo(0,0));
   await shot(page,'strategy-lab-solver');
+
+  // Human approval and simulated execution of the verified integer plan in the browser edition.
+  const solvedCard = page.locator('.opt-plan').first();
+  await expect(solvedCard).toBeVisible();
+  await solvedCard.getByRole('button',{name:'REVIEW & APPROVE'}).click();
+  await page.getByRole('button',{name:'APPROVE THIS PLAN',exact:true}).click();
+  await solvedCard.getByRole('button',{name:'EXECUTE APPROVED PLAN'}).click();
+  await expect(page.getByText('INTERNAL EXECUTION VERIFIED')).toBeVisible();
 
   expect(errors).toEqual([]);
 });
@@ -89,8 +108,13 @@ test('sensitivity sweep re-solves every perturbation',async({page})=>{
 });
 
 test('cascade replay, Monte Carlo, financial war room and council all compute',async({page})=>{
-  const errors:string[]=[];
+  const errors:string[]=[],failed:string[]=[],assets:string[]=[];
   page.on('pageerror',e=>errors.push(e.message));
+  page.on('response',r=>{
+    const u=r.url();
+    if(r.status()>=400) failed.push(`${r.status()} ${u}`);
+    else if(/\.(js|css)(\?|$)/.test(u)) assets.push(u);
+  });
   await openMission(page);
   await page.getByRole('button',{name:'Survival lab',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Operation Blackout'})).toBeVisible({timeout:30000});
@@ -127,6 +151,9 @@ test('cascade replay, Monte Carlo, financial war room and council all compute',a
   await expect(page.getByText(/Mission targets (achieved|missed)/)).toBeVisible();
   await shot(page,'mission-debrief');
 
+  expect(failed).toEqual([]);
+  expect(assets.some(u=>/worker-.*\.js(\?|$)/.test(u))).toBe(true);
+  expect(assets.some(u=>/Rehearsal-.*\.css(\?|$)/.test(u))).toBe(true);
   expect(errors).toEqual([]);
 });
 

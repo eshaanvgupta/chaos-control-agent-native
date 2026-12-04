@@ -6,7 +6,12 @@ const env={...process.env,GIT_TERMINAL_PROMPT:'0',GCM_INTERACTIVE:'never'};
 const git=(args,options={})=>execFileSync('git',args,{encoding:'utf8',env,stdio:['pipe','pipe','pipe'],...options}).trim();
 let credential;try{credential=git(['credential','fill'],{input:'protocol=https\nhost=github.com\nusername=eshaanvgupta\n\n'});}catch{throw new Error('Existing GitHub authorization is required. No token has been written to disk.');}
 const token=credential.split('\n').find(l=>l.startsWith('password='))?.slice(9);if(!token)throw new Error('GitHub authorization unavailable.');
-const full='eshaanvgupta/chaos-control-agent-native';
+const repoArg=process.argv.find(a=>a.startsWith('--repo='))?.slice(7);
+const full=repoArg||'eshaanvgupta/chaos-control-agent-native';
+const allowOverwrite=process.argv.includes('--allow-overwrite-original');
+if(!process.argv.includes('--status')&&full==='eshaanvgupta/chaos-control-agent-native'&&!allowOverwrite){
+  throw new Error('Refusing to overwrite the original November 2026 Builder.io deployment on eshaanvgupta/chaos-control-agent-native (gh-pages). Pass --repo=<owner>/<separate-repo> (with matching --base=/<separate-repo>/ at build time) to publish to a separate GitHub Pages repository, or pass --allow-overwrite-original only if explicitly intended.');
+}
 async function request(endpoint,method='GET',body){const response=await fetch(`https://api.github.com${endpoint}`,{method,headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});let data;try{data=await response.json();}catch{data={};}return {status:response.status,data};}
 const owner=await request('/user');if(owner.status!==200||owner.data.login!=='eshaanvgupta')throw new Error('Authorization does not match the intended GitHub owner.');
 if(process.argv.includes('--status')){

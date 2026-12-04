@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:28,783
+[01 / THE PROBLEM & DIGITAL TWIN] Operational disruptions never arrive one failure at a time. When a key supplier drops, inventory thins, shipments slip, penalties accrue, and liquidity drains. Dashboards only describe what already broke. CHAOS CONTROL: APOCALYPSE PROTOCOL lets you rehearse what happens next, combining a playable digital twin, integer optimization, Monte Carlo risk analysis, and double-entry accounting right in your browser, with no server or API key required.
+
+2
+00:00:29,333 --> 00:00:48,754
+[02 / CASCADING FAILURES] Let's inject a compound disruption under Operation Blackout and Apocalypse Protocol. Twenty-four disruption types across six categories propagate deterministically over a fourteen-day horizon. Severities compose multiplicatively, tight cash restricts later procurement, and the Cascade Inspector logs every node and lane impact day by day.
+
+3
+00:00:49,304 --> 00:01:14,913
+[03 / MIXED-INTEGER OPTIMIZATION] Instead of guessing with heuristics alone, Strategy Lab builds a time-indexed integer program—six thousand eight hundred and seventy binary variables and four hundred and eighty-seven constraints—and solves it inside a Web Worker using HiGHS WebAssembly. It reports real solver status, zero optimality gap, and zero constraint residual, independently re-verifies every leg of the schedule, and benchmarks the exact plan honestly against greedy baselines.
+
+4
+00:01:15,463 --> 00:01:36,383
+[04 / STOCHASTIC ANALYSIS] Next, Stochastic Futures evaluates a recovery policy across one thousand seeded simulations in a Web Worker using inverse-CDF sampling over six distribution families. It computes percentile cash fans, ninety-fifth-percentile Value at Risk, Conditional VaR, and model-conditional survival—and lets you jump directly into the worst-case sample to replay every event.
+
+5
+00:01:36,933 --> 00:01:58,083
+[05 / FINANCIAL CONSEQUENCES & COUNCIL] In the Financial War Room, accrual revenue recognition stays strictly separate from cash collection, while penalties and negative-balance interest track daily liquidity through an integer-cent ledger. On the Intelligence Council, six deterministic specialists compute directly from live state—including WARDEN, which independently verifies a zero-dollar, zero-cent daily cash discrepancy.
+
+6
+00:01:58,633 --> 00:02:14,776
+[06 / HUMAN APPROVAL & EXECUTION] Execution requires explicit human approval. No AI agent can approve its own plan. Before applying a revision-bound schedule, the engine independently re-derives the physical plan from the snapshot and updates only the internal simulation—never issuing external purchases or shipments.
+
+7
+00:02:15,326 --> 00:02:43,472
+[07 / GENUINE KIRO CONTRIBUTIONS] Kiro CLI 3.8.1 provided specification discipline and independent verification. Six specifications, ten steering documents, and validated hooks governed the build. With repository access denied, Kiro independently verified three numerical benchmark suites to the exact cent and digit, and its read-only review uncovered an unearned verification stamp in the approval gate that we fixed and regression-tested. CHAOS CONTROL: don't predict the apocalypse—rehearse it.
