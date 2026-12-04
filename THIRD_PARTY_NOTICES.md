@@ -6,4 +6,4 @@ Other direct dependencies retain their published licenses, including HiGHS 1.16.
 
 Bungee, Space Grotesk, IBM Plex Mono and Inter (variable) are distributed through Fontsource under SIL OFL-1.1. The application bundles these local font assets without relying on a paid font service. Fontsource packages retain their respective font license files.
 
-All operations sample records and custom SVG network structures are original synthetic project assets. No copyrighted game art, soundtrack, geography service or paid image provider is included. Original application code has no granted open-source license unless the owner later chooses one.
+All operations sample records and custom SVG network structures are original synthetic project assets. No copyrighted game art, soundtrack, geography service or paid image provider is included. Original application code is licensed under the MIT License; see `LICENSE`.

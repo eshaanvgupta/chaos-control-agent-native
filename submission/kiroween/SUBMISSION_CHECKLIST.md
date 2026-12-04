@@ -75,7 +75,7 @@ author · **[no]** not done.
 
 | # | Item | Status | Why it is not done |
 | --- | --- | --- | --- |
-| 1 | **Apply an open-source licence** | [blocked] | Grants irrevocable rights over the author's pre-existing work. `LICENSE.proposed` is ready; not applied without explicit owner authorization. |
+| 1 | **Apply an open-source licence** | [done] | MIT License applied at [`LICENSE`](../../LICENSE) and `"license": "MIT"` set in `package.json` with explicit owner authorization. |
 | 2 | **Deploy separately** | [blocked] | Separate static bundles (`build:pages`, `build:pages:root`) and overwrite protection are ready; publishing to a new hosting site or separate Pages repo needs owner authorization/account access. |
 | 3 | Publish the video on YouTube and enter its public URL | Owner action | Narrated 1080p demo video prepared at [media/kiroween-demo.mp4](media/kiroween-demo.mp4) with [captions](media/kiroween-demo.srt) (plus earlier [31.56s walkthrough](media/local-walkthrough.webm)). |
 | 4 | Run the full local suite | [done] | 3 native Playwright journeys + 10 browser-edition Playwright journeys + 99 Vitest tests passed. |

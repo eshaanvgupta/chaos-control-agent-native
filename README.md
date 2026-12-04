@@ -166,15 +166,11 @@ calibrated forecast. All shipped datasets are synthetic.
 Full list: [`submission/kiroween/LIMITATIONS.md`](submission/kiroween/LIMITATIONS.md).
 Open work: [`TASK_LEDGER.md`](TASK_LEDGER.md).
 
-## Licensing status
+## Licensing
 
-**This repository has no licence file, which is an open blocker.** A proposed MIT text is prepared
-at [`LICENSE.proposed`](LICENSE.proposed) but deliberately not applied, because licensing grants
-irrevocable rights over the author's pre-existing November 2026 work. See
-[`submission/kiroween/LICENSE_REVIEW.md`](submission/kiroween/LICENSE_REVIEW.md).
+This repository is licensed under the **MIT License** ([`LICENSE`](LICENSE), Copyright (c) 2026 Eshaan Gupta; `"license": "MIT"` in `package.json`), applied with explicit owner authorization. See [`submission/kiroween/LICENSE_REVIEW.md`](submission/kiroween/LICENSE_REVIEW.md).
 
-Third-party notices: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Fonts (Bungee, Space
-Grotesk, IBM Plex Mono, Inter) are self-hosted under the SIL Open Font License 1.1. HiGHS is MIT.
+Third-party notices: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Fonts (Bungee, Space Grotesk, IBM Plex Mono, Inter) are self-hosted under the SIL Open Font License 1.1. HiGHS is MIT.
 
 ## Attribution
 

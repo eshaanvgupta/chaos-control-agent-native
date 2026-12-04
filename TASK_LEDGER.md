@@ -37,7 +37,7 @@ Legend: **[x]** done and verified · **[~]** done, not fully verified · **[!]**
 - [x] `docs/MATHEMATICAL_VALIDATION.md`, `docs/PERFORMANCE.md`, `docs/KIRO_USAGE.md`,
       `docs/KIRO_DEVELOPMENT_LOG.md`, `docs/KIROWEEN_SUBMISSION.md`.
 - [x] `submission/kiroween/` - 22 documents.
-- [x] `LICENSE.proposed` - prepared, not applied.
+- [x] `LICENSE` (MIT License, Copyright (c) 2026 Eshaan Gupta) applied and `"license": "MIT"` set in `package.json` upon explicit owner authorization.
 - [x] README rewritten for the new product identity.
 - [x] Dependency audit; confirmed no vulnerable package reaches the static bundle.
 
@@ -61,10 +61,8 @@ Legend: **[x]** done and verified · **[~]** done, not fully verified · **[!]**
 
 ## Blocked on the owner
 
-- [!] **Apply an open-source licence.** Blocker for Kiroween. `LICENSE.proposed` is ready; applying
-      it grants irrevocable rights over the owner's November 2026 work, so it is the owner's call.
-      See `submission/kiroween/LICENSE_REVIEW.md`.
-- [!] **Deploy the branch.** Publishing externally needs authorisation, and the original Builder.io
+- [x] **Apply an open-source licence.** MIT License applied at `LICENSE` and `"license": "MIT"` added to `package.json` upon explicit owner authorization (`submission/kiroween/LICENSE_REVIEW.md`).
+- [!] **Deploy separately.** Publishing externally needs authorisation, and the original Builder.io
       deployment must not be overwritten. Build artefacts and instructions are ready.
 - [!] Owner to confirm eligibility for the pre-existing Builder.io work and award selections. The official rules were reviewed on December 4.
 - [!] **Confirm Builder.io hackathon terms** permit open-sourcing and resubmitting this work.

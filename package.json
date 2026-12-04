@@ -1,6 +1,7 @@
 {
   "name": "chaos-control-agent-native",
   "displayName": "CHAOS//CONTROL",
+  "license": "MIT",
   "private": true,
   "description": "Playable operations intelligence with accountable human-agent recovery planning",
   "type": "module",

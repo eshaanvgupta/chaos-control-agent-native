@@ -1,18 +1,6 @@
-PROPOSED LICENCE - NOT YET IN EFFECT
-
-This file is a prepared MIT licence for CHAOS//CONTROL. It has deliberately NOT been applied,
-because licensing this repository grants irrevocable rights over work that predates the Kiroween
-submission (the November 2026 Builder.io Agent-Native Hackathon implementation). That decision
-belongs to the copyright holder alone.
-
-To adopt it: replace <YEAR> and <COPYRIGHT HOLDER> below, rename this file to LICENSE, and add
-"license": "MIT" to package.json. See submission/kiroween/LICENSE_REVIEW.md.
-
-----------------------------------------------------------------------------------------------
-
 MIT License
 
-Copyright (c) <YEAR> <COPYRIGHT HOLDER>
+Copyright (c) 2026 Eshaan Gupta
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

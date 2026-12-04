@@ -23,7 +23,7 @@ All claims below match verified measurements in this repository; external URLs a
 
 ## Links to Supply on Devpost
 
-- **GitHub Repository:** `https://github.com/eshaanvgupta/chaos-control-agent-native`
+- **GitHub Repository:** `https://github.com/eshaanvgupta/chaos-control-agent-native` (MIT License)
 - **Public Live Deployment URL (Kiroween Edition):** `<OWNER ACTION: deploy dist-pages/ to a separate static host/repo using pnpm build:pages:root or --repo=... without overwriting the November 2026 Builder.io site>`
 - **Original November 2026 Builder.io Deployment (preserved for comparison):** `https://eshaanvgupta.github.io/chaos-control-agent-native/`
 - **YouTube Demo Video URL:** `<OWNER ACTION: upload submission/kiroween/media/kiroween-demo.mp4 (and kiroween-demo.srt captions) to YouTube and paste the public URL>`

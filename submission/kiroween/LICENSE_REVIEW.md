@@ -1,35 +1,8 @@
 # Licence review
 
-## Status: BLOCKER - unresolved
+## Status: APPLIED (MIT)
 
-The repository contains **no licence file**. Kiroween requires appropriate open-source licensing.
-This is the single outstanding item that the author must resolve personally.
-
-## Why it has not been resolved automatically
-
-Applying an open-source licence grants irrevocable rights over the author's pre-existing work -
-the November 2026 Builder.io hackathon implementation, which is the majority of the domain model,
-the greedy allocator, the seeded dataset, the import pipeline, the governance layer and the
-original interface. That is the author's property and the author's decision. It has therefore been
-**prepared but not applied**.
-
-## What is prepared
-
-`LICENSE.proposed` at the repository root contains a complete MIT licence text with a
-`<YEAR> <COPYRIGHT HOLDER>` placeholder.
-
-## To resolve
-
-```bash
-# 1. Confirm you intend to license ALL of this repository, including the November 2026 work.
-# 2. Fill in the year and your legal name, then:
-git mv LICENSE.proposed LICENSE
-#    edit LICENSE to replace <YEAR> and <COPYRIGHT HOLDER>
-git add LICENSE && git commit -m "Add MIT licence"
-```
-
-Then add `"license": "MIT"` to `package.json`, which currently declares `"private": true` and no
-licence field.
+The repository is licensed under the **MIT License** at [`LICENSE`](../../LICENSE) (`Copyright (c) 2026 Eshaan Gupta`), with `"license": "MIT"` declared in [`package.json`](../../package.json), applied upon explicit owner authorization on December 4, 2026.
 
 ## Third-party licence inventory
 
@@ -58,7 +31,7 @@ files, which Fontsource packages include. `THIRD_PARTY_NOTICES.md` holds the ful
 
 ## Confirmations still required from the author
 
-1. Apply the MIT licence (or choose another) - **blocker**.
+1. ~~Apply the MIT licence~~ — **Resolved** (MIT License applied at `LICENSE` and `package.json`).
 2. Confirm no third-party asset in the repository carries a non-redistributable licence.
 3. Confirm the Builder.io Agent-Native Hackathon imposes no licensing or exclusivity term that
    conflicts with open-sourcing this work.

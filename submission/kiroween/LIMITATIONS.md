@@ -65,7 +65,4 @@ Stated plainly, because a limit found by a judge instead of the author costs mor
 
 ## Licensing
 
-The repository still has **no open-source licence file**, which is a submission blocker. A proposed
-MIT licence is prepared at `LICENSE.proposed` but has deliberately **not** been applied, because
-granting irrevocable rights over the owner's pre-existing work requires the owner's explicit
-authorisation. See `LICENSE_REVIEW.md`.
+The **MIT License** (`Copyright (c) 2026 Eshaan Gupta`) is applied at [`LICENSE`](../../LICENSE) and declared in `package.json` (`"license": "MIT"`) upon explicit owner authorization. See [`LICENSE_REVIEW.md`](LICENSE_REVIEW.md).
