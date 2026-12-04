@@ -7,6 +7,7 @@ const agentNativePlugins = agentNative as unknown as (
   options?: Parameters<typeof agentNative>[0],
 ) => any[];
 export default defineConfig({
+  server: { watch: { ignored: ["**/.tmp/**", "**/test-results/**", "**/dist-pages/**", "**/playwright-report/**"] } },
   optimizeDeps: {
     include: ['papaparse'],
     entries: [

@@ -2,9 +2,7 @@
 
 ## Status: DO NOT SUBMIT without verifying eligibility
 
-The published eligibility requirements for this award were **not retrieved in this session**. No
-claim is made here that they are satisfied. The author must read
-https://kiroween.devpost.com/rules and decide.
+The rules require founder confirmation, a LinkedIn profile and a startup website. Those details have not been verified. [Official rules](https://kiroween.devpost.com/rules)
 
 ## What is true
 

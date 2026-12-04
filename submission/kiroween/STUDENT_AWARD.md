@@ -6,8 +6,7 @@ This document prepares the case. It does **not** assert eligibility.
 
 The author has not supplied, and this repository does not contain, any evidence of current student
 enrolment. **No student status has been verified, and none is claimed.** Submitting for this award
-requires the author to personally confirm enrolment against whatever verification the organizers
-require.
+requires all team members to attend a recognized institution and provide the requested profiles and student details privately on Devpost. [Official rules](https://kiroween.devpost.com/rules)
 
 Nothing here should be read as a claim of student status. No enrolment document, institution name
 or student identifier has been fabricated.

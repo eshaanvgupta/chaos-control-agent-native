@@ -62,7 +62,7 @@ chat is an optional layer.
 ```bash
 pnpm typecheck                                  # strict TypeScript
 pnpm test                                       # 99 unit, property and benchmark tests
-FC_RUNS=1500 pnpm vitest run tests/properties.test.ts   # ~14,000 generated cases
+pnpm vitest run tests/properties.test.ts   # ~14,000 generated cases
 pnpm vitest run tests/benchmarks.test.ts        # mathematical validation
 pnpm vitest run tests/performance.test.ts       # writes .tmp/performance.json
 pnpm test:e2e                                   # Playwright, requires browsers installed

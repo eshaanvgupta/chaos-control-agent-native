@@ -5,7 +5,7 @@ import { optionsSchema, validateSnapshot, type Options, type Plan, type Snapshot
 import { makeConfig, simulate, statistics, tailRisk, validateConfig } from '../lib/rehearsal';
 import { build } from './fixtures';
 
-const runs = Number(process.env.FC_RUNS ?? 500);
+const runs = 1500;
 const strategies = ['ECONOMY','BALANCED','RESCUE'] as const;
 
 const spec = fc.record({

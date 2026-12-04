@@ -4,7 +4,7 @@ Stated plainly, because a limit found by a judge instead of the author costs mor
 
 ## Verified in this session
 
-- **Nine browser end-to-end tests pass** against the real static build in headless Chromium,
+- **Ten browser end-to-end tests pass** against the real static build in headless Chromium,
   including the HiGHS solve, the sensitivity sweep, Monte Carlo, approval and execution, import,
   export, persistence across reload and a 390px mobile layout check. See `TEST_RESULTS.md`.
 - **Eight screenshots were captured from the running application** and visually inspected. Two
@@ -15,10 +15,7 @@ Stated plainly, because a limit found by a judge instead of the author costs mor
 
 ## Not verified in this session
 
-- **The full-application end-to-end suite (`tests/e2e/journeys.spec.ts`) was not run.** It needs
-  the Agent-Native dev server and a database. The browser-edition suites were run instead.
-- **No demonstration video was produced.** The script and storyboard are written and ready to
-  shoot; no footage exists, and none has been faked.
+- Three full-application tests passed on localhost with PGlite, including a guided rehearsal and approved integer plan execution. A 31-second local walkthrough is available in `media/local-walkthrough.webm`.
 - **The branch has not been deployed.** Publishing requires the owner's authorisation. Build
   artefacts and exact instructions are provided instead of a false claim of a live URL.
 - **A floating "START AI SERVICE" button in the browser edition overlays the bottom-right of the
@@ -55,8 +52,7 @@ Stated plainly, because a limit found by a judge instead of the author costs mor
   synchronised, so a second tab needs a manual refresh.
 - **Model size ceiling.** The builder refuses datasets beyond 40,000 decision columns with an
   actionable message. A large import with distant deadlines will hit it.
-- **58 dependency advisories**, all transitive through the framework and dev tooling, none reaching
-  the static bundle (verified). They need upstream releases to clear.
+- The December 4 production audit reports 53 advisories (33 high, 18 moderate, 2 low). Runtime reachability needs further review before public deployment.
 
 ## Scope limits
 

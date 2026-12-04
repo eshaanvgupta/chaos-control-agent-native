@@ -53,10 +53,8 @@ Legend: **[x]** done and verified · **[~]** done, not fully verified · **[!]**
 
 ## Not done this session
 
-- [ ] **Run the full-application end-to-end suite** (`tests/e2e/journeys.spec.ts`). It needs the
-      Agent-Native dev server and a database. The browser-edition suites were run instead.
-- [ ] **Record the demonstration video.** Script and storyboard are ready in
-      `submission/kiroween/`. No footage has been shot and none has been fabricated.
+- [x] Ran three native browser journeys with PGlite and ten browser-edition journeys on Windows.
+- [x] Recorded the local demonstration in `submission/kiroween/media/local-walkthrough.webm`.
 - [ ] Move the three-policy trajectory recomputation off the main thread. Imperceptible at the
       seeded dataset size (4.4 ms each); would matter for a large import.
 
@@ -67,9 +65,7 @@ Legend: **[x]** done and verified · **[~]** done, not fully verified · **[!]**
       See `submission/kiroween/LICENSE_REVIEW.md`.
 - [!] **Deploy the branch.** Publishing externally needs authorisation, and the original Builder.io
       deployment must not be overwritten. Build artefacts and instructions are ready.
-- [!] **Confirm Kiroween eligibility** against https://kiroween.devpost.com/rules. The rules were
-      not retrieved in this session, so nothing in this repository asserts eligibility, a deadline,
-      a video length or a category requirement.
+- [!] Owner to confirm eligibility for the pre-existing Builder.io work and award selections. The official rules were reviewed on December 4.
 - [!] **Confirm Builder.io hackathon terms** permit open-sourcing and resubmitting this work.
 
 ## Deferred by design
@@ -87,3 +83,5 @@ pnpm typecheck && pnpm test          # expect clean, 99 passing
 pnpm build && pnpm build:pages       # expect both to succeed
 pnpm vitest run tests/benchmarks.test.ts   # regenerates .tmp/validation.json
 ```
+
+December 4 local delivery is documented in [LOCAL_DELIVERY.md](docs/LOCAL_DELIVERY.md). The final Chromium run passed ten static-edition journeys and three native-server journeys.

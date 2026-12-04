@@ -38,7 +38,7 @@ author · **[no]** not done.
 | Integration tests | [done] | 6, against real PGlite |
 | Mathematical benchmarks | [done] | 12, one by exhaustive enumeration |
 | Performance measurements | [done] | `.tmp/performance.json` |
-| Browser end-to-end | [done] | 9 Playwright tests pass against the real static build |
+| Browser end-to-end | [done] | 10 Playwright tests pass against the real static build |
 | Visual screenshot inspection | [done] | 8 screenshots captured and inspected; 2 defects found and fixed |
 | Full-application end-to-end | [no] | `tests/e2e/journeys.spec.ts` needs the dev server and a database |
 
@@ -77,10 +77,12 @@ author · **[no]** not done.
 | --- | --- | --- | --- |
 | 1 | **Apply an open-source licence** | [blocked] | Grants irrevocable rights over the author's pre-existing work. `LICENSE.proposed` is ready. |
 | 2 | **Deploy the branch** | [blocked] | Publishing externally needs the owner's authorisation. The original deployment must not be overwritten. |
-| 3 | **Record the demonstration video** | [no] | Script and storyboard ready; no footage shot, none fabricated. |
-| 4 | **Run the full-application end-to-end suite** | [partial] | Browser-edition suites pass; `tests/e2e/journeys.spec.ts` needs `pnpm dev` and a database. |
-| 5 | **Confirm Kiroween eligibility against the live rules** | [blocked] | The rules at https://kiroween.devpost.com/rules were not retrieved in this session, so **no claim is made here about eligibility, deadlines, video length or category requirements**. The author must read them and confirm. No organizer approval has been sought or granted. |
+| 3 | Publish the video on YouTube and enter its public URL | Owner action | [Local recording](media/local-walkthrough.webm), 31.56 seconds. |
+| 4 | Run the full local suite | Done | Three Playwright journeys passed with PGlite. |
+| 5 | Confirm eligibility and disclose the original project | Owner action | Frankenstein permits combining different technologies. The new-project clause requires disclosure of prior work. Organizer eligibility remains unconfirmed. |
 | 6 | **Confirm Builder.io hackathon terms allow this** | [blocked] | Author's knowledge, not verifiable from the repository. |
 
 **DEPLOYMENT_STATUS: not deployed.** No public URL exists for the
 `kiroween-apocalypse-protocol` branch at the time of writing.
+
+The published deadline is December 4, 2026 at 2 pm Pacific (December 5 at 3:30 am IST). The rules require a public application URL, public licensed GitHub repository with root .kiro, public YouTube video and Kiro usage write-up. [Official rules](https://kiroween.devpost.com/rules)

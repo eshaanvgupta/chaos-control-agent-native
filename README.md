@@ -18,10 +18,7 @@ Browser demo (November 2026 build): https://eshaanvgupta.github.io/chaos-control
 
 ![Command center](docs/screenshots/command-center.png)
 
-> Screenshots of the Strategy Laboratory, cascade replay, Monte Carlo, financial war room,
-> intelligence council and mission debrief in `docs/screenshots/` were captured from the running
-> December build by the Playwright suite. `command-center.png`, `operations-world.png` and
-> `mobile.png` are still from the November build.
+> Screenshots in this guide and the [screenshots directory](docs/screenshots/) come from the application running on localhost.
 
 ## The problem
 
@@ -52,8 +49,10 @@ Eight engines sharing one simulation:
 git clone https://github.com/eshaanvgupta/chaos-control-agent-native.git
 cd chaos-control-agent-native
 git checkout kiroween-apocalypse-protocol
-corepack enable && pnpm install --frozen-lockfile
-pnpm build:pages && pnpm preview:pages     # http://127.0.0.1:4173
+pnpm install --frozen-lockfile
+pnpm build:pages
+pnpm preview:pages --port 4174 --strictPort
+# http://127.0.0.1:4174/chaos-control-agent-native/
 ```
 
 Everything numerical works in the browser: missions, crisis injection, the integer solver, Monte
@@ -143,17 +142,18 @@ issued**. Imported CSV is untrusted data, with formula injection neutralised on 
 ```sh
 pnpm typecheck                                        # strict, clean
 pnpm test                                             # 99 tests in 9 files
-FC_RUNS=1500 pnpm vitest run tests/properties.test.ts # ~14,000 generated cases
+pnpm vitest run tests/properties.test.ts # ~14,000 generated cases
 pnpm vitest run tests/benchmarks.test.ts              # mathematical validation
 pnpm vitest run tests/performance.test.ts             # writes .tmp/performance.json
-pnpm build:pages && pnpm preview:pages                # then, in another shell:
-pnpm exec playwright test --config playwright.pages.config.ts   # 9 browser tests, all passing
+pnpm build:pages
+pnpm preview:pages --port 4174 --strictPort
+# http://127.0.0.1:4174/chaos-control-agent-native/
+pnpm exec playwright test --config playwright.pages.config.ts   # 10 browser tests, all passing
 ```
 
 ## Limitations
 
-No demonstration video exists. The full-application end-to-end suite was not run (it needs the dev
-server and a database); the nine browser-edition tests were. Routing is
+The [31-second localhost walkthrough](submission/kiroween/media/local-walkthrough.webm) shows a guided run, cash and risk results, and a HiGHS solve. Three full-server journeys and ten browser-edition journeys passed on Windows. Routing is
 limited to one intermediate warehouse; correlation is per-event occurrence only; corridors are
 single-product; no real FX is implied. Survival probability is **model-conditional**, not a
 calibrated forecast. All shipped datasets are synthetic.

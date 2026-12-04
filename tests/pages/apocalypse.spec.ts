@@ -143,3 +143,18 @@ test('mobile layout does not overflow on the new screens',async({page})=>{
     expect(overflow,`${view} overflows horizontally by ${overflow}px`).toBeLessThanOrEqual(1);
   }
 });
+
+test('a mobile user can open the survival lab, cancel a large run and run again', async ({page})=>{
+  await openMission(page);
+  await page.setViewportSize({width:390,height:844});
+  await page.getByRole('button',{name:'Survival lab',exact:true}).click();
+  await page.getByRole('button',{name:'Stochastic futures',exact:true}).click();
+  const count=page.getByLabel('Sample count');
+  await count.selectOption('10000');
+  await page.getByRole('button',{name:'Run Monte Carlo',exact:true}).click();
+  await page.getByRole('button',{name:'Cancel simulation',exact:true}).click();
+  await expect(page.getByText('Simulation cancelled.')).toBeVisible();
+  await count.selectOption('100');
+  await page.getByRole('button',{name:'Run Monte Carlo',exact:true}).click();
+  await expect(page.getByText(/100 samples · seed/)).toBeVisible();
+});

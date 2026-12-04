@@ -28,13 +28,13 @@ Before this work: 32 tests in 4 files. After: **99 tests in 9 files.**
 ## Property-based testing
 
 ```
-$ FC_RUNS=1500 pnpm vitest run tests/properties.test.ts
+$ pnpm vitest run tests/properties.test.ts
  Test Files  1 passed (1)
       Tests  11 passed (11)
    Duration  5.30 s
 ```
 
-~14,000 generated cases. Default is 500 runs per property; `FC_RUNS` overrides it.
+~14,000 generated cases. The suite requests 1,500 cases per randomized property.
 
 Invariants asserted over randomly generated operational networks:
 
@@ -70,24 +70,7 @@ Both succeed. Neither did at the start of this work.
 
 ## Dependency audit
 
-```
-$ pnpm audit
-58 advisories: 4 low | 18 moderate | 32 high | 4 critical
-```
-
-Every advisory is in a transitive dependency of the Agent-Native framework or of development
-tooling (`node-pty > node-gyp > tar`, `oxfmt > tinypool`, `@agent-native/core > better-auth`,
-`@modelcontextprotocol/client > cross-spawn`). None is a direct dependency of this project, and
-resolving them requires upstream framework releases rather than a change here. Taking a breaking
-major upgrade of the framework to silence them was rejected as a worse trade.
-
-**Verified not to reach users of the static edition.** Grepping the built bundle for each
-vulnerable package returns zero matches:
-
-```
-better-auth -> 0 files   node-pty  -> 0 files   cross-spawn -> 0 files
-tinypool    -> 0 files   postgres  -> 0 files   drizzle     -> 0 files
-```
+On December 4 the locked production graph had two critical advisories. Updating Better Auth and its Drizzle adapter to 1.7.29 and cross-spawn to 7.1.2 reduced the production audit to 0 critical, 33 high, 18 moderate and 2 low. An audit counts package advisories. Runtime reachability of the remaining findings has not been established.
 
 ## Browser end-to-end
 
@@ -137,8 +120,7 @@ the nine specs verify between them, against the real browser build with no backe
 20. The workspace persists in IndexedDB and survives a reload.
 21. No screen overflows horizontally at a 390px viewport.
 
-The repository also carries `tests/e2e/journeys.spec.ts` for the full server application. It was
-not run in this session, because it requires the Agent-Native dev server and a database.
+December 4 Windows verification: three native Playwright tests passed against the local Agent-Native server with PGlite. They cover the guest mission lifecycle, unauthorized execution, private workspace isolation and a guided rehearsal followed by an approved HiGHS plan. Ten static browser journeys also passed.
 
 Screenshots captured from these runs are in `docs/screenshots/` and were visually inspected; see
 `LIMITATIONS.md` for what inspection found.

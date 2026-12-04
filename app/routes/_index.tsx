@@ -1,3 +1,4 @@
+import quickstartUrl from '../../submission/kiroween/JUDGE_QUICKSTART.md?url';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { IconArrowRight, IconArrowUpRight, IconPlayerPlay } from '@tabler/icons-react';
@@ -37,6 +38,6 @@ export default function Landing() {
       <section id="missions" className="landing-missions"><div className="section-heading"><div><div className="overline">EIGHT SYNTHETIC BUSINESS SCENARIOS</div><h2>Choose your crisis.</h2></div></div>
         <div className="mission-grid protocol-missions">{MISSIONS.map((m,i)=><form method="post" action={'/guest/start?rehearse='+m.id} key={m.id}><button className={'mission-card mission-0'+(1+i%3)}><span>MISSION {String(i+1).padStart(2,'0')} <IconArrowUpRight size={18}/></span><h3>{m.name}</h3><p>{m.briefing}</p><strong>START REHEARSAL <IconArrowRight size={15}/></strong></button></form>)}</div>
       </section>
-    </main><footer><Link to="/" className="brand">CHAOS<span>//</span>CONTROL</Link><a href={source+'/blob/kiroween-apocalypse-protocol/README.md'} target="_blank" rel="noreferrer">Project documentation ↗</a><a href={source} target="_blank" rel="noreferrer">Original GitHub repository ↗</a></footer>
+    </main><footer><Link to="/" className="brand">CHAOS<span>//</span>CONTROL</Link><a href={quickstartUrl} target="_blank" rel="noreferrer">Project documentation ↗</a><a href={source} target="_blank" rel="noreferrer">Original GitHub repository ↗</a></footer>
   </div>;
 }
