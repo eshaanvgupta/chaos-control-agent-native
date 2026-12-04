@@ -5,6 +5,9 @@ allowBuilds:
   esbuild: true
 
 overrides:
+  'better-auth@1.7.6': '1.7.29'
+  '@better-auth/drizzle-adapter@1.7.6': '1.7.29'
+  'cross-spawn@7.0.6': '7.1.2'
   "@tiptap/starter-kit": "3.28.0"
   "@tiptap/react": "3.28.0"
   "@tiptap/pm": "3.28.0"

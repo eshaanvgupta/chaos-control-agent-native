@@ -1,82 +1,80 @@
-# CHAOS//CONTROL
+# CHAOS//CONTROL: APOCALYPSE PROTOCOL
 
-**Your business is on fire. The future is playable.**
+**Don't predict the apocalypse. Rehearse it.**
 
-A playable operations digital twin built from the official **Agent-Native Chat scaffold, v0.226.0**. Import operational CSVs, inject disruptions, inspect evidence, compare feasible recovery schedules, fork isolated futures, approve a plan, execute the internal model, and audit or undo the decision.
+A supplier misses a delivery. Which orders can still ship, how much cash will recovery consume, and what happens if customers pay late? CHAOS//CONTROL lets an operations team test those decisions against a synthetic business before approving a recovery plan.
 
-Repository: https://github.com/eshaanvgupta/chaos-control-agent-native
+**Kiroween 2026 · Frankenstein.** The project combines a playable supply-chain network, integer optimization, Monte Carlo simulation and an accrual-and-cash ledger. Each recommendation traces back to inventory, orders, capacity or a financial calculation.
 
-**GitHub Pages browser demo:** https://eshaanvgupta.github.io/chaos-control-agent-native/
+[Watch the 31-second walkthrough](submission/kiroween/media/local-walkthrough.webm)
 
-The Pages edition runs the real simulation, import, branching, approval and reporting workflows locally with browser persistence. Native agent conversation and the shared server/database require the full app below. See [Pages deployment and limits](docs/GITHUB_PAGES.md).
-
-![Command center](docs/screenshots/command-center.png)
+![Financial war room showing how operating events change the cash balance](docs/screenshots/financial-war-room.png)
 
 ## Run locally
 
-Node.js **22.22+** and pnpm **10.29.1** are required. Node 24 is supported.
+Use Node.js 22.22 or newer and pnpm 10.29.1. From a terminal:
 
 ```sh
-git clone https://github.com/eshaanvgupta/chaos-control-agent-native.git
+git clone --branch kiroween-apocalypse-protocol https://github.com/eshaanvgupta/chaos-control-agent-native.git
 cd chaos-control-agent-native
-corepack enable
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open http://localhost:8080. On Windows PowerShell with script execution disabled, use `pnpm.cmd` instead of `pnpm`. No API key or separate database server is needed. PGlite persists local PostgreSQL data under ignored `data/pglite`. Enter through the landing page to create a private guest session. Guest cookies last seven days; use normal framework sign-in for durable account identity.
+Open the [full application on localhost](http://localhost:8080/). Guest workspaces use local PostgreSQL through PGlite. All numerical features run without a model provider or API key. In Windows PowerShell, use `pnpm.cmd` if script execution policy blocks `pnpm`.
 
-## A complete decision workflow
+For the standalone browser edition, run the following after installation. This edition stores workspaces in IndexedDB and runs the optimizer and stochastic simulations in Web Workers.
 
-1. Start **Operation: Blackout**, **The Demand Tsunami**, or **Cascade Failure**. The synthetic seed has three warehouses, four suppliers, eighteen SKUs and 240 order lines.
-2. Inject the mission incident or configure an incident in Crisis Room. Supplier delay, demand, warehouse, lane, stock, priority and cost incidents change actual model records.
-3. Inspect warehouses, suppliers and demand zones in the pan/zoom network. It is an abstract network, not a geographic map.
-4. Compute **ECONOMY**, **BALANCED**, and **RESCUE** plans. Adjust budget, horizon, purchase permission and priority weight. Inspect/download exact allocations and assumptions.
-5. Fork a future with different incident assumptions. Parent and child snapshots remain isolated. Branch plans can be approved and committed against the parent model revision.
-6. A human reviews and approves one exact stored plan. The agent cannot approve its own work. Execute separately to advance the **internal simulated clock**, update stock/order accounting and record the result.
-7. Inspect the mission report, export JSON or spreadsheet-safe CSV, undo the last model change, or replay a historical event into a new branch.
+```sh
+pnpm build:pages
+pnpm preview:pages --port 4174 --strictPort
+```
 
-**Execution sends no real purchases, shipments, payments or external business changes.** This is operations decision support with an executable internal simulation.
+[Open the browser edition on localhost](http://127.0.0.1:4174/chaos-control-agent-native/)
 
-## Agent and no-key operation
+## Judge quick-start
 
-The UI and agent invoke the same real `defineAction()` actions with Zod schemas. PostgreSQL/PGlite through Drizzle is the shared source of truth. The original Agent-Native chat sidebar, model setup, authentication, application state and action transports remain integrated.
+1. Select **Run guided demonstration**. It starts a compound crisis, compares three policies and samples 100 futures. The seed appears beside the result.
+2. Open **Financial war room**. Follow the difference between earned revenue and collected cash. **Cascade replay** shows which operational events produced the change.
+3. Open **Strategy lab** and select **Solve recovery model**. Compare the schedule with the greedy baseline and inspect the objective, solver status, constraint residual and independent verification.
+4. Select **Review & approve**, approve the stored plan, then execute it. The report records the resulting changes. Execution affects only the simulated business.
 
-Use **Workspace settings → Model** to connect Builder.io if available to your account. Free-credit availability and limits belong to Builder; the app does not assume unlimited free AI. Alternatively run a local tool-capable Ollama model and select the framework's Ollama provider. See [AI setup](docs/AI.md).
+To try your own assumptions, choose one of eight missions, change the difficulty, or import records through **Data hangar**. The original operations workspace also supports branching, replay, undo and report export.
 
-Without a provider, numerical planning, risk evidence, visualization, imports, branching, approval, execution and reports remain functional. These features are explicitly labeled deterministic tools. Model-backed conversation requires a working provider connection; it is never replaced with fabricated chat responses.
+## What the models calculate
 
-SENTINEL, TACTICIAN and ORACLE are specialist workflows over those tools, not three continuously running paid agents. The agent has an allowlisted action surface, raw database tools are disabled, and approval is enforced by the server.
+| Question | Method |
+| --- | --- |
+| Where does disruption spread? | 24 configurable disruption types change supplier releases, routes, inventory, demand or payments. A bounded daily simulation traces effects on fulfillment and liquidity. |
+| Which recovery schedule fits? | HiGHS solves an integer program over order, route and departure day. Eight objectives cover service, cost, profit, exposure and liquidity. Checks enforce capacity, stock, dates, service targets and spending limits before execution. |
+| How often does a policy survive? | Evaluate a fixed policy over 100 to 10,000 seeded futures. Inspect service breaches, cash depletion, loss percentiles and expected shortfall. Survival depends on the selected assumptions and thresholds. |
+| Can the business pay its bills? | An integer-cent ledger tracks operations, receivables, collections, expenses and ending cash. Six deterministic specialist views explain the results. |
 
-## Data and calculations
-
-The Data Hangar accepts mapped CSVs for products, warehouses, inventory, supplier capabilities, routes and order lines. Download working templates in the UI. Preview all tables and validate before creating a new private workspace. Missing references, duplicates, negative quantities, malformed numbers, capacity violations and oversized input are rejected. Defaults are disclosed: USD, integer cents, discrete units, day zero, seed 42 and no historical fulfillment. One CSV order row is one SKU order line; split multi-SKU baskets into unique line IDs.
-
-The allocator is a deterministic, feasible greedy heuristic with daily lane/warehouse reservations, stock conservation, supplier availability, lead times, storage and budget constraints. **It does not prove global optimality.** Revenue exposure is sale value of units that cannot arrive by deadline. Health is 80% on-time order-line service plus 20% SKU stock availability. See [optimization](docs/OPTIMIZATION.md).
+Rehearsals follow one product corridor at a time. The optimizer supports direct routes or one intermediate warehouse. A sensitivity sweep changes one input and re-solves. The seeded data is synthetic.
 
 ## Verification
 
+On Windows, 99 unit, integration and property tests, 10 browser-edition journeys and 3 full-server journeys passed. The full-server tests cover guest entry, authorization, cross-workspace isolation and human approval of a verified integer plan. The seeded balanced benchmark reached optimality with 6,870 variables and 487 constraints. In the independent transportation example, the expected and computed cost were both 18,000 cents. A 14-day, 10,000-sample run took 2.69 seconds in Node on the development machine.
+
 ```sh
-pnpm test
 pnpm typecheck
+pnpm test
 pnpm agent-native:doctor
 pnpm build
-```
-
-With the development server running:
-
-```sh
+pnpm build:pages
+pnpm exec playwright test --config playwright.pages.config.ts
+# With pnpm dev running in another terminal:
 pnpm test:e2e
 ```
 
-The checked-in Playwright configuration uses installed Windows Chrome when available; otherwise install the bundled browser with `pnpm exec playwright install chromium`. Browser tests create private guest workspaces, exercise recovery and imports, and test approval/access rejection at the actual HTTP action boundary. Results and limitations are recorded in [verification](docs/VERIFICATION.md).
+The December 4 production dependency audit reported zero critical, 33 high, 18 moderate and two low advisories. Runtime reachability of the remaining findings needs review before a public server deployment.
 
-## Deployment and submission
+## How Kiro contributed
 
-`pnpm build` produces the framework's deployable server and client output. Hosted deployments require persistent PostgreSQL and a stable auth secret; local PGlite is not a production database. See [deployment](docs/DEPLOYMENT.md), the [Dockerfile](Dockerfile), and [.env.example](.env.example). No production database has been provisioned by this source repository.
+Kiro CLI independently checked three benchmark families from their inputs and expected constraints, without source access. A separate read-only review found a weakness in how plan verification was recorded. The implementation was corrected and regression tests were added. The active Kiro profiles and test hooks live under [`.kiro/agents`](.kiro/agents/). The development revision preserves the [Kiro session log](https://github.com/eshaanvgupta/chaos-control-agent-native/blob/b7b9abde066b016ac4d9791d3270b09bd654ab41/docs/KIRO_DEVELOPMENT_LOG.md) and the [original specs and steering files](https://github.com/eshaanvgupta/chaos-control-agent-native/tree/b7b9abde066b016ac4d9791d3270b09bd654ab41/.kiro).
 
-The [hackathon package](docs/HACKATHON.md) contains submission copy, technical evidence, attribution and a shot-by-shot two-minute Builder Clips script. A real public Clips recording and submission receipt are separate from publishing this repository.
+## Origin and licensing
 
-## Ownership and attribution
+Eshaan Gupta built the original CHAOS//CONTROL for the November 2026 Builder.io Agent-Native Hackathon. The [original revision](https://github.com/eshaanvgupta/chaos-control-agent-native/tree/fe70f1518bc56253ca0268f82953e2fa49653fe2) already included the operational twin, CSV imports, greedy allocation, approvals and browser persistence. The Kiroween branch adds the integer solver, cascading rehearsals, stochastic analysis, integrated financial statements and specialist views. Claude Code and Codex contributed implementation and testing. The earlier GitHub Pages deployment serves the November version.
 
-Original application code is **not offered under an open-source license**. No license has been applied to the owner's original work. Agent-Native and other dependencies retain their respective licenses. See [third-party notices](THIRD_PARTY_NOTICES.md). Synthetic sample records describe no real company or customer. No paid API, maps, image or data service is required.
+The owner has yet to grant an open-source license for the original application code. Licensing and organizer eligibility remain open submission requirements. Third-party packages retain their own licenses and notices. The Builder.io Agent-Native Chat scaffold, Core, AgentKit, Toolkit, HiGHS, React, Vite, Zod, Papa Parse, Tabler Icons and Vitest use MIT licenses. Drizzle ORM, PGlite and Playwright use Apache-2.0. The self-hosted Bungee, Space Grotesk, IBM Plex Mono and Inter fonts use SIL OFL 1.1.

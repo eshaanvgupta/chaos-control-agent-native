@@ -3,6 +3,8 @@ import { applyPlan,disrupt,optimize,risks } from '../lib/engine';
 import { importBundle,exportCsv,csvFields } from '../lib/import';
 import { optionsSchema,validateSnapshot } from '../lib/model';
 import type { Snapshot,Plan } from '../lib/model';
+import { perturbations,settingsSchema,type SolverResult } from '../lib/optimizer-settings';
+import { reconstructPlan } from '../lib/optimizer-verify';
 type Event={id:string;kind:string;actor:string;revision:number;details:Record<string,unknown>;before?:Snapshot;after?:Snapshot;createdAt:string};
 type Branch={id:string;name:string;parentId:string|null;snapshot:Snapshot;baseRevision:number;createdAt:string};
 type StoredPlan={id:string;branchId:string|null;baseRevision:number;plan:Plan;approved:boolean;applied:boolean;rejected:boolean;createdAt:string};
@@ -38,7 +40,7 @@ function execute(store:Store,name:string,args:any):any{
     if(name==='approve-plan'){plan.approved=!!args.approve;plan.rejected=!args.approve;event(p,args.approve?'approved':'rejected',{planId:plan.id});return {id:plan.id,approved:plan.approved};}
     if(!plan.approved||plan.rejected)throw new Error('Human approval is required before execution.');
     const source=plan.branchId?p.branches.find(b=>b.id===plan.branchId)?.snapshot:w.snapshot;if(!source)throw new Error('Branch not found.');
-    const recomputed=optimize(source,plan.plan.strategy,plan.plan.options);
+    const recomputed=reconstructPlan(source,plan.plan);
     if(JSON.stringify(recomputed)!==JSON.stringify(plan.plan))throw new Error('Plan verification failed.');
     const beforeMetrics=risks(w.snapshot).metrics,result=change(p,applyPlan(source,recomputed),'plan-applied',{planId:plan.id,strategy:plan.plan.strategy,metrics:plan.plan.metrics,beforeMetrics,mode:'browser-only simulation'});plan.applied=true;return {...result,applied:true,idempotent:false};
   }
@@ -54,11 +56,37 @@ function execute(store:Store,name:string,args:any):any{
   throw new Error(`The ${name} action requires the full server application.`);
 }
 /** IndexedDB read/modify/write transaction: tabs cannot overwrite the same model revision. */
-export async function browserAction(name:string,args:any={}){
-  const db=await database(),readOnly=['list-workspaces','get-operational-state','detect-operational-risks','compare-scenarios','export-impact-report'].includes(name);
+async function transaction<T>(readOnly:boolean, operation:(store:Store)=>T):Promise<T>{
+  const db=await database();
   return new Promise<any>((resolve,reject)=>{
     const tx=db.transaction('state',readOnly?'readonly':'readwrite'),table=tx.objectStore('state'),read=table.get('data');let result:any,failure:Error|undefined;
-    read.onsuccess=()=>{try{const store:Store=read.result??{projects:{}};result=execute(store,name,args);if(!readOnly)table.put(store,'data');}catch(e){failure=e instanceof Error?e:new Error('Browser operation failed.');tx.abort();}};
+    read.onsuccess=()=>{try{const store:Store=read.result??{projects:{}};result=operation(store);if(!readOnly)table.put(store,'data');}catch(e){failure=e instanceof Error?e:new Error('Browser operation failed.');tx.abort();}};
     tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(failure??new Error('Browser storage transaction was rejected.'));tx.onerror=()=>reject(failure??new Error('Unable to persist this browser operation.'));
   });
+}
+export async function browserAction(name:string,args:any={}){
+  if(name==='solve-recovery-plan') {
+    const options=optionsSchema.parse(args.options),settings=settingsSchema.parse(args.settings),perturbation=args.perturbation??'base';
+    if(!perturbations.includes(perturbation)) throw new Error('Invalid sensitivity setting.');
+    const {snapshot,baseRevision}=await transaction(true,store=>{
+      const p=project(store,args.id),b=args.branchId?p.branches.find(b=>b.id===args.branchId):undefined;
+      if(args.branchId&&(!b||b.baseRevision!==p.workspace.revision)) throw new Error('Branch is unavailable or stale.');
+      return {snapshot:b?.snapshot??p.workspace.snapshot,baseRevision:p.workspace.revision};
+    });
+    const {solveInWorker}=await import('../lib/optimizer-client');
+    const result:SolverResult=await solveInWorker({snapshot,options,settings,perturbation});
+    const plan=result.plan;
+    if(!plan||perturbation!=='base') return {...result,id:null};
+    return transaction(false,store=>{
+      const p=project(store,args.id);
+      revision(p,baseRevision);
+      if(p.plans.length>=300) throw new Error('Plan history limit reached. Export this workspace and start a new one.');
+      const id=uuid();
+      p.plans.unshift({id,branchId:args.branchId??null,baseRevision,plan,approved:false,applied:false,rejected:false,createdAt:now()});
+      event(p,'plan-solved',{planId:id,status:result.solver.status,objective:settings.objective});
+      return {...result,id};
+    });
+  }
+  const readOnly=['list-workspaces','get-operational-state','detect-operational-risks','compare-scenarios','export-impact-report'].includes(name);
+  return transaction(readOnly,store=>execute(store,name,args));
 }

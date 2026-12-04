@@ -1,7 +1,7 @@
 import { test,expect } from '@playwright/test';
 test('guest crisis → real plans → human approval → execute → report, reload, branch and CSV import',async({page})=>{
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('/');await expect(page.getByRole('heading',{name:/Your business is on fire/i})).toBeVisible();
+  await page.goto('/');await expect(page.getByRole('heading',{name:/Rehearse it/i})).toBeVisible();
   await page.getByRole('button',{name:'ENTER COMMAND CENTER',exact:true}).click();
   await page.getByRole('button',{name:/OPERATION: BLACKOUT/}).click();
   await expect(page.getByRole('heading',{name:/Take control/})).toBeVisible();

@@ -1,0 +1,24 @@
+{
+  "name": "numerical-review",
+  "description": "Independent numerical verification from a supplied problem statement",
+  "prompt": "Act as an independent operations research and accounting verifier. Derive expected outputs from the supplied inputs alone. State units, event order and assumptions. Show your arithmetic. Report discrepancies plainly. You have no tools and no repository access: if the problem statement is insufficient, say so rather than guessing.",
+  "mcpServers": {},
+  "tools": [],
+  "toolAliases": {},
+  "allowedTools": [],
+  "resources": [],
+  "toolsSettings": {},
+  "includeMcpJson": false,
+  "model": null,
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": [
+          "./**"
+        ],
+        "effect": "deny"
+      }
+    ]
+  }
+}

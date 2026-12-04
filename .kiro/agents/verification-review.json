@@ -1,0 +1,74 @@
+{
+  "name": "verification-review",
+  "description": "Read-only adversarial review of the plan verification boundary and financial accounting",
+  "prompt": "Act as an independent reviewer of operations research code and financial accounting integrity. You have READ-ONLY access to this repository. Read the exact files named in the task before answering; never assume. Look for ways a caller could get an infeasible, over-spending, double-counted or deadline-violating plan accepted, and for accounting identities that can drift. Report each finding as: FINDING, the file and symbol, the concrete input that triggers it, and the consequence. If you cannot demonstrate a concrete trigger, label it UNPROVEN. State the call paths you checked. Do not propose style refactors. Do not modify any file.",
+  "mcpServers": {},
+  "tools": [
+    "fs_read"
+  ],
+  "toolAliases": {},
+  "allowedTools": [
+    "fs_read"
+  ],
+  "resources": [
+    "file://lib/**",
+    "file://server/lib/**",
+    "file://actions/**",
+    "file://tests/**",
+    "file://README.md"
+  ],
+  "toolsSettings": {},
+  "includeMcpJson": false,
+  "model": null,
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": [
+          "./lib/**",
+          "./server/**",
+          "./actions/**",
+          "./tests/**",
+          "./pages/**",
+          "./.kiro/**", "./README.md"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_read",
+        "match": [
+          "./.env*",
+          "./**/*.pem",
+          "./**/*.key"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "./**"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "execute_bash",
+        "match": [
+          "*"
+        ],
+        "effect": "deny"
+      }
+    ]
+  },
+  "hooks": {
+    "agentSpawn": [
+      {
+        "command": "pnpm vitest run tests/benchmarks.test.ts --reporter=basic"
+      }
+    ],
+    "stop": [
+      {
+        "command": "pnpm typecheck"
+      }
+    ]
+  }
+}

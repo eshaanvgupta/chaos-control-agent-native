@@ -2,10 +2,11 @@ import { createRoot } from 'react-dom/client';
 import { useEffect,type MouseEvent,type FormEvent } from 'react';
 import { HashRouter,Routes,Route,Link,useNavigate,useLocation } from 'react-router';
 import { QueryClient,QueryClientProvider } from '@tanstack/react-query';
+import { guestDestination } from '../lib/guest-entry';
 import { Toaster } from 'sonner';
 import Landing from '../app/routes/_index';
 import Control from '../app/routes/control';
-import { browserAction } from './store';
+
 import {AIService,startAI} from './AIService';
 import '../app/chaos.css';
 import './pages.css';
@@ -18,7 +19,9 @@ function App(){
     else if(href.startsWith('/')&&!href.startsWith('//')){e.preventDefault();e.stopPropagation();navigate(href);}
   }
   async function submit(e:FormEvent){const form=e.target as HTMLFormElement,url=new URL(form.action);if(url.pathname!=='/guest/start')return;e.preventDefault();
-    startAI({after:()=>{void(async()=>{if(url.searchParams.has('mission')){const w=await browserAction('create-workspace',{mission:url.searchParams.get('mission')});await queryClient.invalidateQueries();navigate(`/control?id=${w.id}`);}else navigate(url.searchParams.get('view')==='data'?'/control?view=data':'/control');})().catch(()=>{});}});
+    const destination=guestDestination(url.searchParams);
+    if(url.searchParams.has('rehearse') || url.searchParams.get('view')==='data') navigate(destination);
+    else startAI({after:()=>navigate(destination)});
   }
   return <div className="pages-demo" onClickCapture={click} onSubmitCapture={submit}>
     <div className="pages-mode"><span>BROWSER DEMO · DATA SAVED ON THIS DEVICE</span><Link to="/settings/model">Native agent & server setup ↗</Link></div>
